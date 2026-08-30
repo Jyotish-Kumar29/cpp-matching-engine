@@ -1,0 +1,171 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_full_scalability:
+        description: "Also run the full 64,508-connection scalability test"
+        type: boolean
+        default: false
+
+jobs:
+  unit-tests:
+    name: Unit & integration tests (release)
+    runs-on: ubuntu-latest
+    container:
+      image: fedora:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: dnf install -y gcc gcc-c++ make cmake git
+
+      - name: Build tests & benchmarks
+        run: ./scripts/build/build_tests_benchmarks.sh
+
+      - name: Run CTest suite (105 unit/integration tests)
+        working-directory: build/tests_benchmarks
+        run: ctest --output-on-failure
+
+  asan:
+    name: AddressSanitizer + UBSan
+    runs-on: ubuntu-latest
+    container:
+      image: fedora:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: dnf install -y gcc gcc-c++ make cmake git
+
+      - name: Build with ASan + UBSan
+        run: ./scripts/build/build_asan.sh
+
+      - name: Run CTest suite under ASan + UBSan
+        working-directory: build/asan
+        run: ctest --output-on-failure
+
+  tsan:
+    name: ThreadSanitizer
+    runs-on: ubuntu-latest
+    container:
+      image: fedora:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: dnf install -y gcc gcc-c++ make cmake git
+
+      - name: Build with ThreadSanitizer
+        run: ./scripts/build/build_tsan.sh
+
+      - name: Run CTest suite under ThreadSanitizer
+        working-directory: build/tsan
+        run: ctest --output-on-failure
+
+  stress-and-chaos:
+    name: Stress, chaos & malformed-protocol tests
+    runs-on: ubuntu-latest
+    container:
+      image: fedora:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: dnf install -y gcc gcc-c++ make cmake git python3 procps-ng iproute
+
+      - name: Build tests & benchmarks
+        run: ./scripts/build/build_tests_benchmarks.sh
+
+      - name: Concurrency stress test (6 traders, 4 readers, 5s)
+        run: ./build/tests_benchmarks/tests/concurrency_stress 6 4 5
+
+      - name: UserBook stress test (8 threads x 10,000 registrations)
+        run: ./build/tests_benchmarks/tests/user_stress 8 10000 4
+
+      # ulimit is per-shell, so it must be raised in the same step that
+      # starts the server; a later step would not inherit it. The job
+      # container already runs as root, so no `sudo` is needed here.
+      - name: Raise fd limit and start server
+        run: |
+          ulimit -n 200000
+          ./scripts/run/manage_server.sh start 8080
+
+      - name: TCP chaos test
+        run: python3 tests/chaos/TCP_chaos_test.py 127.0.0.1 8080
+
+      - name: Malformed protocol test
+        run: python3 tests/chaos/malformed_protocol.py 127.0.0.1 8080
+
+      - name: Stop server
+        if: always()
+        run: ./scripts/run/manage_server.sh stop
+
+  scalability-smoke:
+    name: TCP connection scalability (CI-scaled, every push)
+    runs-on: ubuntu-latest
+    container:
+      image: fedora:latest
+      # sysctl -w on a network parameter requires NET_ADMIN, which Docker
+      # containers don't have by default.
+      options: --cap-add=NET_ADMIN
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: dnf install -y gcc gcc-c++ make cmake git procps-ng iproute
+
+      - name: Build tests & benchmarks
+        run: ./scripts/build/build_tests_benchmarks.sh
+
+      # Scaled down from the documented 64,508-client / 120s run, but
+      # kept at a real order of magnitude (10,000 clients) rather than a
+      # token smoke test: enough to meaningfully exercise the epoll
+      # accept/read/write path under real concurrent connections, without
+      # the resource/flakiness risk of the full 64,508-connection count
+      # on a shared CI runner.
+      - name: Raise limits and start server
+        run: |
+          ulimit -n 200000
+          sysctl -w net.ipv4.ip_local_port_range="1024 65535"
+          ./scripts/run/manage_server.sh start 8080
+
+      - name: Scalability test (10,000 clients / 45s)
+        run: ./build/tests_benchmarks/tests/scalability_test 127.0.0.1 8080 10000 10 45
+
+      - name: Stop server
+        if: always()
+        run: ./scripts/run/manage_server.sh stop
+
+  scalability-full:
+    name: TCP connection scalability (full 64,508 clients — manual trigger only)
+    if: github.event_name == 'workflow_dispatch' && inputs.run_full_scalability
+    runs-on: ubuntu-latest
+    container:
+      image: fedora:latest
+      options: --cap-add=NET_ADMIN
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: dnf install -y gcc gcc-c++ make cmake git procps-ng iproute
+
+      - name: Build tests & benchmarks
+        run: ./scripts/build/build_tests_benchmarks.sh
+
+      - name: Raise limits and start server
+        run: |
+          ulimit -n 200000
+          sysctl -w net.ipv4.ip_local_port_range="1024 65535"
+          ./scripts/run/manage_server.sh start 8080
+
+      - name: Scalability test (64,508 clients / 120s, as documented in README)
+        run: ./build/tests_benchmarks/tests/scalability_test 127.0.0.1 8080 64508 10 120
+
+      - name: Stop server
+        if: always()
+        run: ./scripts/run/manage_server.sh stop
