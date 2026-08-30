@@ -2,11 +2,7 @@
 
 ![Tests](https://github.com/Jyotish-Kumar29/cpp-matching-engine/actions/workflows/tests.yml/badge.svg)
 
-A single-instrument order-matching engine written in C++17, exposed over a
-custom TCP text protocol via a hand-rolled epoll event loop. Built as a
-learning/portfolio project to understand order book data structures,
-concurrency, and network servers from first principles (no external
-networking or matching libraries).
+A single-instrument order-matching engine written in C++17, exposed over a custom TCP text protocol via a hand-rolled epoll event loop. Designed to explore order-book data structures, concurrency, and network-server design from first principles, without external networking or matching libraries.
 
 ## What it is
 
