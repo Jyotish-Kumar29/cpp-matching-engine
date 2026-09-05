@@ -6,15 +6,10 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      run_full_scalability:
-        description: "Also run the full 64,508-connection scalability test"
-        type: boolean
-        default: false
 
 jobs:
   unit-tests:
-    name: Unit & integration tests (release)
+    name: Unit & integration tests
     runs-on: ubuntu-latest
     container:
       image: fedora:latest
@@ -160,8 +155,7 @@ jobs:
         run: ./scripts/run/manage_server.sh stop
 
   scalability-full:
-    name: TCP connection scalability (full 64,508 clients — manual trigger only)
-    if: github.event_name == 'workflow_dispatch' && inputs.run_full_scalability
+    name: TCP connection scalability (full scale)
     runs-on: ubuntu-latest
     container:
       image: fedora:latest
@@ -175,7 +169,10 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install build dependencies
-        run: dnf install -y gcc gcc-c++ make cmake git procps-ng iproute
+        run: dnf install -y gcc gcc-c++ make cmake git procps-ng iproute gtest-devel google-benchmark-devel
+
+      - name: Build server
+        run: bash ./scripts/build/build_server.sh
 
       - name: Build tests & benchmarks
         run: ./scripts/build/build_tests_benchmarks.sh
