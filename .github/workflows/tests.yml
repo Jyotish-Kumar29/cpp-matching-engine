@@ -23,7 +23,7 @@ jobs:
       - name: Build tests & benchmarks
         run: ./scripts/build/build_tests_benchmarks.sh
 
-      - name: Run CTest suite (105 unit/integration tests)
+      - name: Run CTest suite (Unit/integration tests)
         working-directory: build/tests_benchmarks
         run: ctest --output-on-failure
 
@@ -88,12 +88,6 @@ jobs:
 
       - name: Build tests & benchmarks
         run: ./scripts/build/build_tests_benchmarks.sh
-
-      - name: Concurrency stress test (6 traders, 4 readers, 5s)
-        run: ./build/tests_benchmarks/tests/concurrency_stress 6 4 5
-
-      - name: UserBook stress test (8 threads x 10,000 registrations)
-        run: ./build/tests_benchmarks/tests/user_stress 8 10000 4
 
       - name: Verify runtime limits
         run: |

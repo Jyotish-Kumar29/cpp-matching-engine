@@ -2,7 +2,7 @@
 
 ![Tests](https://github.com/Jyotish-Kumar29/cpp-matching-engine/actions/workflows/tests.yml/badge.svg)
 
-A single-instrument order-matching engine written in C++17, exposed over a custom TCP text protocol via a hand-rolled epoll event loop. Designed to explore order-book data structures, concurrency, and network-server design from first principles, without external networking or matching libraries.
+A single-instrument order-matching engine written in C++17, exposed over a custom TCP text protocol via a hand-rolled epoll event loop. Designed to explore order-book data structures, a mutex-free single-threaded engine, and network-server design from first principles, without external networking or matching libraries.
 
 ## What it is
 
@@ -12,7 +12,7 @@ A single-instrument order-matching engine written in C++17, exposed over a custo
   (`REGISTER`, `LOGIN`, `NEW`, `CANCEL`, `GET_ORDER`, `GET_TRADE`,
   `GET_MY_ORDERS`, `GET_MY_TRADES`).
 - A non-blocking, edge-triggered `epoll` event loop — one thread handles all
-  connections; there is no thread-per-connection and no async framework.
+  connections and runs the whole engine; there is no thread-per-connection and no async framework.
 - In-memory only. Nothing is persisted; a restart loses all state.
 
 ## Architecture
@@ -20,12 +20,12 @@ A single-instrument order-matching engine written in C++17, exposed over a custo
 ```
 Server (epoll event loop, single thread)
   -> per-connection ClientState (read/write buffers, auth state)
-  -> OrderProcessor (shared_mutex: unique lock for writes, shared lock for reads)
+  -> OrderProcessor (only ever called from the event-loop thread; no locks)
        -> MatchingEngine   (bids/asks as std::map<price, std::list<order_id>>,
                              unordered_map<order_id, iterator> for O(1) cancel)
        -> OrderBook        (unordered_map<order_id, Order>)
        -> TradeBook        (unordered_map<trade_id, Trade>)
-       -> UserBook         (unordered_map<user_id, UserInfo>, own shared_mutex)
+       -> UserBook         (unordered_map<user_id, UserInfo>)
 ```
 
 - Price levels are ordered maps (`std::map`) so best-price lookup is O(log
@@ -40,17 +40,15 @@ Server (epoll event loop, single thread)
   eligible to match against a different user's order later. If no other
   liquidity is available, both the incoming and resting orders end up
   unfilled rather than trading against each other.
-- `OrderProcessor` serializes all matching-engine mutations behind a single
-  `shared_mutex`. Reads (`GET_ORDER`, `GET_TRADE`, `GET_MY_ORDERS`,
-  `GET_MY_TRADES`) take a shared lock and can run concurrently with each
-  other; writes (`NEW`, `CANCEL`) take a unique lock and serialize with
-  everything else. This is the main concurrency bottleneck under
-  write-heavy load — see "Known limitations." (`GET_MY_ORDERS`/
-  `GET_MY_TRADES` originally read directly from `UserBook`'s own mutex,
-  bypassing `engine_mutex` entirely — a trade recorded under one lock
-  wasn't guaranteed visible to a concurrent read guarded by the other. Both
-  now go through `OrderProcessor`, under the same lock as the writes that
-  produce the data they return.)
+- The engine is single-threaded by design. `OrderProcessor` and everything
+  under it are only ever called from the epoll event-loop thread, so there
+  are no mutexes: requests are processed one at a time in arrival order, and
+  reads (`GET_ORDER`, `GET_TRADE`, `GET_MY_ORDERS`, `GET_MY_TRADES`) always
+  see the effects of every earlier write. The trade-off is that one slow
+  request delays every connected client — see "Known limitations." An earlier
+  version guarded the engine with a `shared_mutex` (and `UserBook` with its
+  own); why that was removed, and what it did and didn't change, is recorded
+  in [`docs/DESIGN.md`](docs/DESIGN.md).
 - The network layer is one `epoll` instance, edge-triggered, non-blocking
   sockets, with manual buffering for partial reads/writes and backpressure
   (`EPOLLOUT` toggled on/off based on whether the write buffer has data).
@@ -88,7 +86,7 @@ run separately; see `scripts/`.
 
 ### System limits for load testing
 
-The stress and scalability tests open a large number of concurrent
+The scalability test opens a large number of concurrent
 connections/sockets, so two OS limits matter:
 
 ```bash
@@ -158,18 +156,17 @@ every job runs a Fedora container on top of the standard `ubuntu-latest`
 VM — the build toolchain, `dnf`, and everything the tests touch is Fedora's,
 not the host's):
 
-- the 105 unit/integration tests, in release, ASan+UBSan, and TSan builds
+- the 100 unit/integration tests, in release, ASan+UBSan, and TSan builds
   (three separate jobs, so a sanitizer failure is visible on its own)
-- the concurrency and UserBook stress tests
 - the TCP chaos and malformed-protocol test scripts, against a live server
   started in CI
 - a scaled-down version of the connection-scalability test (10,000 clients /
-  45s, rather than the 64,508 clients / 120s used for the number quoted
+  45s, rather than the 64,500 clients / 120s used for the number quoted
   below) — a real order of magnitude, enough to meaningfully exercise the
   same accept/read/write path, without the resource and flakiness risk of
   the full connection count on a shared runner
 
-The full 64,508-client scalability run and the whole-server latency sweeps
+The full 64,500-client scalability run and the whole-server latency sweeps
 (up to a 10,000,000-order book) are not run on every push: the latency
 numbers below depend on stable, unshared hardware — a noisy CI runner would
 produce numbers that don't mean anything — and the full scalability run
@@ -185,24 +182,19 @@ matching engine, such as crossed trades, lost fills, or priority inversions,
 can be difficult to detect through inspection alone.
 
 Raw output of a complete local run (`./scripts/run/run_all.sh` — release,
-ASan+UBSan, and TSan, plus stress/chaos/scalability) is committed at
-[`docs/tests_logs/all_tests_results_20260830_190625.log`](docs/tests_logs/all_tests_results_20260830_190625.log),
+ASan+UBSan, and TSan, plus chaos/malformed-protocol/scalability) is committed at
+[`docs/tests_logs/all_tests_results_20260919_151306.log`](docs/tests_logs/all_tests_results_20260919_151306.log),
 unedited, for anyone who wants the exact numbers rather than the summary
-below.
+below. The last run from before the mutexes were removed
+([`20260830_190625`](docs/tests_logs/all_tests_results_20260830_190625.log))
+is kept alongside it for comparison.
 
-- **105 unit/integration tests** (GoogleTest) covering the order book,
+- **100 unit/integration tests** (GoogleTest) covering the order book,
   trade book, user book, matching logic (price-time priority, partial
   fills, multi-level sweeps, cancel/authorize paths, self-trade handling), the protocol parser,
   and full request/response flows over a real socket.
-- The same 105 tests are also run under **AddressSanitizer + UndefinedBehaviorSanitizer** and **ThreadSanitizer** to check for memory errors, undefined behavior, and data races — all pass in both configurations.
+- The same 100 tests are also run under **AddressSanitizer + UndefinedBehaviorSanitizer** (memory errors, undefined behavior) and **ThreadSanitizer** — all pass in both configurations. The engine is single-threaded, so TSan is kept as a regression guard for the test harness and for any future threading changes, not as proof of engine-level race freedom.
 - **Self-trade coverage**: matching tests now explicitly cover skipping a same-user resting order, preserving later liquidity, and avoiding an unbounded same-user queue.
-- **Concurrency stress test**: 6 concurrent trading threads + 4 read-only
-  threads for 5s, checking invariants (`qty_remaining <= qty_original`,
-  every trade's referenced orders are retrievable, etc.) rather than fixed
-  outcomes, since the load is non-deterministic. 0 invariant failures across
-  runs.
-- **UserBook stress test**: 8 threads x 10,000 registrations concurrently
-  with 4 read-only query threads — 0 registration/auth/read failures.
 - **Chaos tests** against the real socket layer: byte-by-byte "drip feed"
   delivery, requests split across writes (including split across the
   server's 1024-byte read buffer), pipelined requests in one `send()`,
@@ -211,41 +203,51 @@ below.
   null bytes, oversized fields (10,000-char username/price) — server
   survives all of it and remains responsive afterward. 7/7 pass.
 - **TCP scalability test**: the client harness establishes and holds open
-  64,508 real TCP connections against the live server, all on
+  64,500 real TCP connections against the live server, all on
   `127.0.0.1`, with the connection count bounded by the file-descriptor and
   ephemeral-port limits described above rather than by server capacity.
-  All 64,508 clients completed registration and stayed connected in a
+  All 64,500 clients completed registration and stayed connected in a
   ready state for the full 2-minute run, each sending periodic requests; 0
-  failed. Aggregate throughput was ~164k requests/s sent, ~111k
-  responses/s received.
+  failed. Aggregate throughput was ~224k requests/s sent, ~173k
+  responses/s received (see Known limitations for what that gap means).
   
 ## Performance (measured, not estimated)
 
-All numbers below are from actual runs on the development machine (8-core,
-4.4GHz) using the benchmark binaries in this repo (Google Benchmark for
+All numbers below are from the 2026-09-19 run (log linked above) on the
+development machine (8-core) using the benchmark binaries in this repo (Google Benchmark for
 microbenchmarks; custom TCP client harnesses for whole-server numbers). They
 are relative/regression numbers for this machine and build, not a claim
-about production hardware.
+about production hardware. The CPU clock Google Benchmark reports varies
+between runs and several microbenchmarks show 10-30% run-to-run variance, so
+treat small differences as noise.
 
 **In-process, no network** (`bench_engine_operations`, release build):
 
 | Operation | Latency | Throughput |
 |---|---|---|
-| Order book insert | ~0.21 µs | ~4.9M/s |
-| Order book lookup | ~0.014 µs | ~73M/s |
-| Non-crossing new order (full path) | ~0.32 µs | ~3.2M/s |
-| Exact-price cross (1 trade) | ~0.59 µs | ~1.71M/s |
-| Cancel resting order | ~0.24 µs | ~4.16M/s |
-| 50-unit order sweeping 10 price levels | ~2.14 µs | ~470k/s |
-| User authentication | ~16.5 ns | ~60.8M/s |
+| Order book insert | ~0.07 µs | ~14.4M/s |
+| Order book lookup | ~0.005 µs | ~197M/s |
+| Non-crossing new order (full path) | ~0.16 µs | ~6.5M/s |
+| Exact-price cross (1 trade) | ~0.54 µs | ~1.87M/s |
+| Cancel resting order | ~0.23 µs | ~4.38M/s |
+| 50-unit order sweeping 10 price levels | ~1.81 µs | ~559k/s |
+| User authentication | ~3.0 ns | ~330M/s |
+
+Lookup and authentication are single-operation microbenchmarks on a warm
+cache; read them as best-case figures.
+
+**In-process latency** (`order_processing_latency`, one thread, no network):
+median ~0.16 µs, p99 ~1.0-1.2 µs, p99.9 ~2.7-3.1 µs from 100k to 10M orders.
+Rare outliers grow with book size — max ~13.7 ms at 1M orders and ~118 ms at
+10M (see Known limitations).
 
 **Whole-server, over real TCP** (mixed workload: new orders, cancels,
 lookups, randomized aggressive/passive pricing), 8 concurrent client
 connections, one request at a time per connection:
 
 - Warm/steady-state (book pre-seeded to N resting orders, then measured):
-  median latency stayed in the **37-50 µs** range from a 100-order book up
-  to a 10,000,000-order book. p99 ranged from about **54-160 µs** across the
+  median latency stayed in the **37-51 µs** range from a 100-order book up
+  to a 10,000,000-order book. p99 ranged from about **43-65 µs** across the
   tested tiers. Latency did not meaningfully degrade as the book grew, consistent with
   the expected logarithmic price-level lookup and constant-average-time ID
   indexing described in Architecture — actual matching cost still depends
@@ -253,27 +255,36 @@ connections, one request at a time per connection:
   not show up as book-size-dependent degradation in this workload.
 - Cold-state (server starts empty, workload run continuously while the book
   grows from 0 to 1,000,000 orders): median latency also stayed flat
-  around 42-54 µs, **but** average and tail latency (p99.9/p99.99) got
-  much worse as cumulative order count grew — average climbed from ~46 µs
-  early on to ~942 µs by 1,000,000 cumulative orders, with p99.99 around
-  14.6 ms. Investigating this pointed at `GET_MY_ORDERS` and `GET_MY_TRADES`:
+  around 39-54 µs, **but** average and tail latency (p99.9/p99.99) got
+  much worse as cumulative order count grew — average climbed from ~41 µs
+  early on to ~872 µs by 1,000,000 cumulative orders, with p99.99 around
+  13.2 ms. Investigating this pointed at `GET_MY_ORDERS` and `GET_MY_TRADES`:
   they return every order/trade a user has ever placed, unbounded, and as
   a synthetic benchmark user accumulates hundreds of thousands of orders,
   those responses get large enough to dominate tail latency. Re-running the
   identical workload with those two commands weighted to 0% brought average
-  latency down to ~52 µs and p99 down to ~65 µs even at the 1,000,000-order
-  tier, confirming the cause.
+  latency down to ~43 µs and p99 down to ~56 µs even at the 1,000,000-order
+  tier, confirming the cause. Overall run throughput was ~9.6k req/s with
+  those commands enabled and ~187k req/s without.
 
 The core matching/order-book operations scale flat with book size, but two
 of the query endpoints do not, because they return unbounded result sets.
 That's a real, known issue (see below), not something papered over.
 
+Removing the mutexes cut lock-dominated in-process operations by 2-5x (e.g.
+insert ~0.21 → ~0.07 µs) and the in-process median by ~40%, but left the tail
+(p99 and above) and the `GET_MY_*` problem unchanged. That comparison is
+across two runs on different days, not a controlled A/B; details and caveats
+are in [`docs/DESIGN.md`](docs/DESIGN.md).
+
 ## Known limitations
 
 - **`GET_MY_ORDERS` / `GET_MY_TRADES` are unbounded.** They return a user's
   entire order/trade history with no pagination or limit. This is the
-  direct cause of the tail-latency blowup above at scale. Fixing it would
-  mean pagination or a cap, which I have not implemented yet.
+  direct cause of the tail-latency blowup above at scale, and because the
+  engine is single-threaded, a large response holds up every other connection
+  while it is built. Fixing it would mean pagination or a cap, which I have
+  not implemented yet.
 - **No eviction of historical data.** `OrderBook` and `TradeBook` never
   remove old (filled/cancelled) entries — everything stays in memory for
   the life of the process. I considered pruning to a log-structured
@@ -289,13 +300,21 @@ That's a real, known issue (see below), not something papered over.
   strings; this is explicitly called out as a placeholder in the code and
   would need a salted hash (e.g. Argon2/bcrypt) before this touched
   anything real.
-- **Single global write lock.** `OrderProcessor` serializes all order
-  submissions and cancellations behind one `shared_mutex`. Reads scale
-  with concurrent shared-lock access, but writes do not — under heavy
-  concurrent order flow, throughput is bounded by lock contention on this
-  single mutex rather than by the matching logic itself. A sharded design
-  (e.g. per-instrument engines) would be the natural next step if this
-  needed to handle multiple instruments or higher write concurrency.
+- **Single-threaded engine.** Matching, queries, and network I/O all run on
+  one event-loop thread, so throughput is bounded by one core and any slow
+  request (an unbounded `GET_MY_ORDERS` response, a large container resize)
+  delays every connected client. Using more cores would mean sharding (e.g.
+  one single-threaded engine per instrument), not adding locks back.
+- **Rare large latency spikes at very large book sizes.** In-process max
+  latency grows with the number of orders held (~13.7 ms at 1M, ~118 ms at
+  10M) and did not change when the mutexes were removed, so it is not lock
+  related. Container growth/rehashing is the suspected cause; not yet
+  confirmed.
+- **The scalability test doesn't require responses to drain.** It passes on
+  connection health (0 failed clients). At the end of the current run 28.1M
+  requests had been sent and 21.7M responses received (~23% outstanding),
+  consistent with a saturated single-threaded server; whether per-connection
+  output buffers stay bounded under that overload is not yet verified.
 - **Username collisions are allowed by design.** Users are identified by
   server-assigned `user_id`, not username, so two users can register the
   same username. This was a deliberate simplification, not an oversight,
@@ -308,8 +327,13 @@ That's a real, known issue (see below), not something papered over.
 - Bound `GET_MY_ORDERS` / `GET_MY_TRADES` (pagination or a max result size)
   — this is the clearest, highest-value fix given the benchmark data above.
 - Move to a real password hash.
-- Look at sharding the engine (e.g. by instrument) to remove the single
-  global write lock as a bottleneck.
+- Look at sharding the engine (e.g. by instrument), one single-threaded
+  engine per core, if it needs to use more than one core — without
+  reintroducing shared locks.
+- Investigate the latency spikes at very large book sizes (e.g. `reserve()`
+  up front, or a chunked store indexed by the sequential IDs).
+- Add a debug-build assertion that the engine is only called from the thread
+  that created it, so the single-thread rule is checked rather than assumed.
 - Add a persistence/recovery story (write-ahead log, similar to the
   approach used in my key-value store project) if this needs to survive
   restarts.

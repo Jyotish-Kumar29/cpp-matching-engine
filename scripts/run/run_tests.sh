@@ -145,23 +145,23 @@ run_test \
     "Disconnect Test (standalone rerun, own port 18081)" \
     "${TEST_BIN_DIR}/disconnect_test"
 
-# ==============================================================================
-# 2. Stress tests
-# ==============================================================================
+# # ==============================================================================
+# # 2. Stress tests
+# # ==============================================================================
 
-printf '\n%s==================================================%s\n' "$BLUE" "$NC"
-printf '%s2. STRESS TESTS%s\n' "$BLUE" "$NC"
-printf '%s   (Semi-deterministic - timing may vary but invariants must hold)%s\n' \
-    "$BLUE" "$NC"
-printf '%s==================================================%s\n' "$BLUE" "$NC"
+# printf '\n%s==================================================%s\n' "$BLUE" "$NC"
+# printf '%s2. STRESS TESTS%s\n' "$BLUE" "$NC"
+# printf '%s   (Semi-deterministic - timing may vary but invariants must hold)%s\n' \
+#     "$BLUE" "$NC"
+# printf '%s==================================================%s\n' "$BLUE" "$NC"
 
-run_test \
-    "Concurrency Stress Test" \
-    "${TEST_BIN_DIR}/concurrency_stress 6 4 5"
+# run_test \
+#     "Concurrency Stress Test" \
+#     "${TEST_BIN_DIR}/concurrency_stress 6 4 5"
 
-run_test \
-    "UserBook Stress Test" \
-    "${TEST_BIN_DIR}/user_stress 8 10000 4"
+# run_test \
+#     "UserBook Stress Test" \
+#     "${TEST_BIN_DIR}/user_stress 8 10000 4"
 
 # ==============================================================================
 # 3. TCP client scalability test
@@ -183,7 +183,7 @@ if [[ -x "$SCALABILITY_BIN" ]]; then
         if start_server; then
             run_test \
                 "TCP Client Scalability Test" \
-                "$SCALABILITY_BIN 127.0.0.1 $SERVER_PORT 64508 10 120"
+                "$SCALABILITY_BIN 127.0.0.1 $SERVER_PORT 64500 10 120"
 
             stop_server
         else

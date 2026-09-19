@@ -5,7 +5,6 @@
 #include <TradeBook.hpp>
 #include <UserBook.hpp>
 #include <cstdint>
-#include <shared_mutex>
 
 class OrderProcessor {
 public:
@@ -27,8 +26,6 @@ public:
 
 private:
     // Serializes mutations to the matching engine and shared order state.
-    std::shared_mutex engine_mutex;
-
     MatchingEngine& engine;
     OrderBook& order_book;
     TradeBook& trade_book;

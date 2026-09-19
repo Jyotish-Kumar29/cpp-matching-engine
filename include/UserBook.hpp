@@ -1,7 +1,6 @@
 #pragma once
 
 #include <cstdint>
-#include <shared_mutex>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -36,5 +35,4 @@ public:
 private:
     std::unordered_map<uint64_t, UserInfo> users_map;
     uint64_t next_user_id;
-    std::shared_mutex user_mutex;
 };

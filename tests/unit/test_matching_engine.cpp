@@ -383,48 +383,6 @@ TEST_F(MatchingEngineTest, NotFoundCancelHasDefinedStatus) {
     EXPECT_EQ(result.status, OrderStatus::REJECTED);
 }
 
-TEST_F(MatchingEngineTest, ConcurrentOrdersAreThreadSafe) {
-    const uint64_t alice = user_book.register_user("alice", "pass1");
-
-    const uint64_t bob = user_book.register_user("bob", "pass2");
-
-    constexpr int kNumPairs = 25;
-
-    std::vector<std::thread> threads;
-    threads.reserve(kNumPairs * 2);
-
-    for (int i = 0; i < kNumPairs; ++i) {
-        threads.emplace_back(
-            [this, alice, i]() { processor.handle_new_order(alice, Side::SELL, 100, 1, i); });
-
-        threads.emplace_back(
-            [this, bob, i]() { processor.handle_new_order(bob, Side::BUY, 100, 1, i); });
-    }
-
-    for (auto& thread : threads) {
-        thread.join();
-    }
-
-    // Equal supply and demand should produce one completed trade per pair.
-    // Incorrect synchronization would typically show up as missing records,
-    // incorrect counts, or a sanitizer failure.
-    const std::vector<uint64_t> alice_orders = user_book.get_order_ids(alice);
-
-    const std::vector<uint64_t> bob_orders = user_book.get_order_ids(bob);
-
-    const std::vector<uint64_t> alice_trades = user_book.get_trade_ids(alice);
-
-    const std::vector<uint64_t> bob_trades = user_book.get_trade_ids(bob);
-
-    EXPECT_EQ(alice_orders.size(), kNumPairs);
-
-    EXPECT_EQ(bob_orders.size(), kNumPairs);
-
-    EXPECT_EQ(alice_trades.size(), kNumPairs);
-
-    EXPECT_EQ(bob_trades.size(), kNumPairs);
-}
-
 TEST_F(MatchingEngineTest, LargeOrderSweepsMultipleLevels) {
     const uint64_t seller1 = user_book.register_user("seller1", "pass");
 

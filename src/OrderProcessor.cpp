@@ -1,5 +1,4 @@
 #include <OrderProcessor.hpp>
-#include <mutex>
 
 OrderProcessor::OrderProcessor(MatchingEngine& engine_, OrderBook& order_book_,
                                TradeBook& trade_book_, UserBook& user_book_)
@@ -29,40 +28,34 @@ ProcessResult OrderProcessor::handle_new_order(uint64_t user_id, Side side, uint
     uint64_t new_order_id;
 
     // Serialize mutations to the matching engine and shared order/trade state.
-    {
-        std::unique_lock<std::shared_mutex> lock(engine_mutex);
+    new_order_id = order_book.add(new_order);
 
-        new_order_id = order_book.add(new_order);
+    engine.process_new_order(order_book.get(new_order_id), order_book, trade_book, trade_ids);
 
-        engine.process_new_order(order_book.get(new_order_id), order_book, trade_book, trade_ids);
+    for (uint64_t trade_id : trade_ids) {
+        Trade& trade = trade_book.get(trade_id);
 
-        for (uint64_t trade_id : trade_ids) {
-            Trade& trade = trade_book.get(trade_id);
+        user_book.record_trade(order_book.get_user_id(trade.buy_order_id), trade_id);
 
-            user_book.record_trade(order_book.get_user_id(trade.buy_order_id), trade_id);
-
-            user_book.record_trade(order_book.get_user_id(trade.sell_order_id), trade_id);
-        }
-
-        user_book.record_order(user_id, new_order_id);
-
-        Order& processed_order = order_book.get(new_order_id);
-
-        result.order_id = new_order_id;
-        result.status = processed_order.status;
-        result.qty_filled = processed_order.qty_original - processed_order.qty_remaining;
-        result.qty_remaining = processed_order.qty_remaining;
-        result.trade_ids = trade_ids;
-        result.outcome = RequestOutcome::SUCCESS;
+        user_book.record_trade(order_book.get_user_id(trade.sell_order_id), trade_id);
     }
+
+    user_book.record_order(user_id, new_order_id);
+
+    Order& processed_order = order_book.get(new_order_id);
+
+    result.order_id = new_order_id;
+    result.status = processed_order.status;
+    result.qty_filled = processed_order.qty_original - processed_order.qty_remaining;
+    result.qty_remaining = processed_order.qty_remaining;
+    result.trade_ids = trade_ids;
+    result.outcome = RequestOutcome::SUCCESS;
 
     return result;
 }
 
 ProcessResult OrderProcessor::handle_cancel(uint64_t user_id, uint64_t order_id) {
     ProcessResult result(order_id);
-
-    std::unique_lock<std::shared_mutex> lock(engine_mutex);
 
     if (!order_book.exists(order_id)) {
         result.outcome = RequestOutcome::NOT_FOUND;
@@ -93,8 +86,6 @@ ProcessResult OrderProcessor::handle_cancel(uint64_t user_id, uint64_t order_id)
 }
 
 bool OrderProcessor::get_order(uint64_t order_id, Order& out) {
-    std::shared_lock<std::shared_mutex> lock(engine_mutex);
-
     if (!order_book.exists(order_id)) {
         return false;
     }
@@ -104,8 +95,6 @@ bool OrderProcessor::get_order(uint64_t order_id, Order& out) {
 }
 
 bool OrderProcessor::get_trade(uint64_t trade_id, Trade& out) {
-    std::shared_lock<std::shared_mutex> lock(engine_mutex);
-
     if (!trade_book.exists(trade_id)) {
         return false;
     }
@@ -115,11 +104,9 @@ bool OrderProcessor::get_trade(uint64_t trade_id, Trade& out) {
 }
 
 std::vector<uint64_t> OrderProcessor::get_user_orders(uint64_t user_id) {
-    std::shared_lock<std::shared_mutex> lock(engine_mutex);
     return user_book.get_order_ids(user_id);
 }
 
 std::vector<uint64_t> OrderProcessor::get_user_trades(uint64_t user_id) {
-    std::shared_lock<std::shared_mutex> lock(engine_mutex);
     return user_book.get_trade_ids(user_id);
 }

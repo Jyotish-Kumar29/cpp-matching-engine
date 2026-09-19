@@ -1,0 +1,1402 @@
+==================================================
+    RUNNING ALL TESTS AND BENCHMARKS (NORMAL)     
+==================================================
+==================================================
+1. STANDARD CTEST SUITE
+   (Unit, integration, disconnect tests)
+==================================================
+
+[CTEST] Running all registered tests...
+Test project /home/jk/Code/Projects/cpp-matching-engine/build/tests_benchmarks
+        Start   1: OrderBookTest.AddOrderAssignsSequentialIds
+  1/100 Test   #1: OrderBookTest.AddOrderAssignsSequentialIds ................................   Passed    0.01 sec
+        Start   2: OrderBookTest.GetOrderReturnsCorrectData
+  2/100 Test   #2: OrderBookTest.GetOrderReturnsCorrectData ..................................   Passed    0.00 sec
+        Start   3: OrderBookTest.ReduceRemainingDecreasesQuantity
+  3/100 Test   #3: OrderBookTest.ReduceRemainingDecreasesQuantity ............................   Passed    0.00 sec
+        Start   4: OrderBookTest.ReduceRemainingDoesNotGoNegative
+  4/100 Test   #4: OrderBookTest.ReduceRemainingDoesNotGoNegative ............................   Passed    0.00 sec
+        Start   5: OrderBookTest.UpdateStatusChangesOrderStatus
+  5/100 Test   #5: OrderBookTest.UpdateStatusChangesOrderStatus ..............................   Passed    0.00 sec
+        Start   6: OrderBookTest.GetUserIdReturnsCorrectUser
+  6/100 Test   #6: OrderBookTest.GetUserIdReturnsCorrectUser .................................   Passed    0.00 sec
+        Start   7: OrderBookTest.GetUserIdForNonexistentOrder
+  7/100 Test   #7: OrderBookTest.GetUserIdForNonexistentOrder ................................   Passed    0.00 sec
+        Start   8: OrderBookTest.ExistsReturnsFalseForNonexistent
+  8/100 Test   #8: OrderBookTest.ExistsReturnsFalseForNonexistent ............................   Passed    0.00 sec
+        Start   9: OrderBookTest.HandlesManyOrders
+  9/100 Test   #9: OrderBookTest.HandlesManyOrders ...........................................   Passed    0.00 sec
+        Start  10: TradeBookTest.AddTradeAssignsSequentialIds
+ 10/100 Test  #10: TradeBookTest.AddTradeAssignsSequentialIds ................................   Passed    0.01 sec
+        Start  11: TradeBookTest.GetTradeReturnsCorrectData
+ 11/100 Test  #11: TradeBookTest.GetTradeReturnsCorrectData ..................................   Passed    0.00 sec
+        Start  12: TradeBookTest.ExistsReturnsFalseForNonexistent
+ 12/100 Test  #12: TradeBookTest.ExistsReturnsFalseForNonexistent ............................   Passed    0.00 sec
+        Start  13: TradeBookTest.HandlesManyTrades
+ 13/100 Test  #13: TradeBookTest.HandlesManyTrades ...........................................   Passed    0.00 sec
+        Start  14: UserBookTest.RegisterUserAssignsSequentialIds
+ 14/100 Test  #14: UserBookTest.RegisterUserAssignsSequentialIds .............................   Passed    0.01 sec
+        Start  15: UserBookTest.AuthenticateUserWithCorrectPassword
+ 15/100 Test  #15: UserBookTest.AuthenticateUserWithCorrectPassword ..........................   Passed    0.00 sec
+        Start  16: UserBookTest.AuthenticateUserWithWrongPassword
+ 16/100 Test  #16: UserBookTest.AuthenticateUserWithWrongPassword ............................   Passed    0.00 sec
+        Start  17: UserBookTest.AuthenticateNonexistentUser
+ 17/100 Test  #17: UserBookTest.AuthenticateNonexistentUser ..................................   Passed    0.00 sec
+        Start  18: UserBookTest.RecordOrderAddsToUserOrders
+ 18/100 Test  #18: UserBookTest.RecordOrderAddsToUserOrders ..................................   Passed    0.00 sec
+        Start  19: UserBookTest.RecordTradeAddsToUserTrades
+ 19/100 Test  #19: UserBookTest.RecordTradeAddsToUserTrades ..................................   Passed    0.00 sec
+        Start  20: UserBookTest.GetUserNameReturnsCorrectName
+ 20/100 Test  #20: UserBookTest.GetUserNameReturnsCorrectName ................................   Passed    0.00 sec
+        Start  21: UserBookTest.GetUserNameForNonexistentReturnsEmpty
+ 21/100 Test  #21: UserBookTest.GetUserNameForNonexistentReturnsEmpty ........................   Passed    0.00 sec
+        Start  22: UtilsTest.NextFieldParsesCorrectly
+ 22/100 Test  #22: UtilsTest.NextFieldParsesCorrectly ........................................   Passed    0.01 sec
+        Start  23: UtilsTest.NextFieldHandlesEmptyFields
+ 23/100 Test  #23: UtilsTest.NextFieldHandlesEmptyFields .....................................   Passed    0.00 sec
+        Start  24: UtilsTest.NextFieldHandlesNoPipes
+ 24/100 Test  #24: UtilsTest.NextFieldHandlesNoPipes .........................................   Passed    0.00 sec
+        Start  25: UtilsTest.ParseUint64ValidNumbers
+ 25/100 Test  #25: UtilsTest.ParseUint64ValidNumbers .........................................   Passed    0.00 sec
+        Start  26: UtilsTest.ParseUint64InvalidNumbers
+ 26/100 Test  #26: UtilsTest.ParseUint64InvalidNumbers .......................................   Passed    0.00 sec
+        Start  27: UtilsTest.JoinVectorEmpty
+ 27/100 Test  #27: UtilsTest.JoinVectorEmpty .................................................   Passed    0.00 sec
+        Start  28: UtilsTest.JoinVectorSingleElement
+ 28/100 Test  #28: UtilsTest.JoinVectorSingleElement .........................................   Passed    0.00 sec
+        Start  29: UtilsTest.JoinVectorMultipleElements
+ 29/100 Test  #29: UtilsTest.JoinVectorMultipleElements ......................................   Passed    0.00 sec
+        Start  30: UtilsTest.OrderStatusToString
+ 30/100 Test  #30: UtilsTest.OrderStatusToString .............................................   Passed    0.00 sec
+        Start  31: UtilsTest.TrimNewline
+ 31/100 Test  #31: UtilsTest.TrimNewline .....................................................   Passed    0.00 sec
+        Start  32: MatchingEngineTest.RestingOrderWithNoMatchStaysNew
+ 32/100 Test  #32: MatchingEngineTest.RestingOrderWithNoMatchStaysNew ........................   Passed    0.01 sec
+        Start  33: MatchingEngineTest.ExactMatchFullyFillsBothOrders
+ 33/100 Test  #33: MatchingEngineTest.ExactMatchFullyFillsBothOrders .........................   Passed    0.00 sec
+        Start  34: MatchingEngineTest.PartialFillLeavesRemainderResting
+ 34/100 Test  #34: MatchingEngineTest.PartialFillLeavesRemainderResting ......................   Passed    0.00 sec
+        Start  35: MatchingEngineTest.BestPriceMatchesFirst
+ 35/100 Test  #35: MatchingEngineTest.BestPriceMatchesFirst ..................................   Passed    0.00 sec
+        Start  36: MatchingEngineTest.SamePriceEarlierOrderMatchesFirst
+ 36/100 Test  #36: MatchingEngineTest.SamePriceEarlierOrderMatchesFirst ......................   Passed    0.00 sec
+        Start  37: MatchingEngineTest.PartialFillPreservesTimePriority
+ 37/100 Test  #37: MatchingEngineTest.PartialFillPreservesTimePriority .......................   Passed    0.00 sec
+        Start  38: MatchingEngineTest.CancelOwnRestingOrderSucceeds
+ 38/100 Test  #38: MatchingEngineTest.CancelOwnRestingOrderSucceeds ..........................   Passed    0.00 sec
+        Start  39: MatchingEngineTest.CancelByNonOwnerIsUnauthorized
+ 39/100 Test  #39: MatchingEngineTest.CancelByNonOwnerIsUnauthorized .........................   Passed    0.00 sec
+        Start  40: MatchingEngineTest.CancelNonexistentOrderReturnsNotFound
+ 40/100 Test  #40: MatchingEngineTest.CancelNonexistentOrderReturnsNotFound ..................   Passed    0.00 sec
+        Start  41: MatchingEngineTest.CancelAlreadyFilledOrderFails
+ 41/100 Test  #41: MatchingEngineTest.CancelAlreadyFilledOrderFails ..........................   Passed    0.00 sec
+        Start  42: MatchingEngineTest.ZeroQuantityIsRejected
+ 42/100 Test  #42: MatchingEngineTest.ZeroQuantityIsRejected .................................   Passed    0.00 sec
+        Start  43: MatchingEngineTest.AuthenticateWithCorrectPasswordSucceeds
+ 43/100 Test  #43: MatchingEngineTest.AuthenticateWithCorrectPasswordSucceeds ................   Passed    0.00 sec
+        Start  44: MatchingEngineTest.AuthenticateWithWrongPasswordFails
+ 44/100 Test  #44: MatchingEngineTest.AuthenticateWithWrongPasswordFails .....................   Passed    0.00 sec
+        Start  45: MatchingEngineTest.AuthenticateNonexistentUserFails
+ 45/100 Test  #45: MatchingEngineTest.AuthenticateNonexistentUserFails .......................   Passed    0.00 sec
+        Start  46: MatchingEngineTest.MultiplePriceLevelsStackedFill
+ 46/100 Test  #46: MatchingEngineTest.MultiplePriceLevelsStackedFill .........................   Passed    0.00 sec
+        Start  47: MatchingEngineTest.CancelledOrderNeverMatchesAgain
+ 47/100 Test  #47: MatchingEngineTest.CancelledOrderNeverMatchesAgain ........................   Passed    0.00 sec
+        Start  48: MatchingEngineTest.TradeParticipantsBookkeepingUpdated
+ 48/100 Test  #48: MatchingEngineTest.TradeParticipantsBookkeepingUpdated ....................   Passed    0.00 sec
+        Start  49: MatchingEngineTest.NotFoundCancelHasDefinedStatus
+ 49/100 Test  #49: MatchingEngineTest.NotFoundCancelHasDefinedStatus .........................   Passed    0.00 sec
+        Start  50: MatchingEngineTest.LargeOrderSweepsMultipleLevels
+ 50/100 Test  #50: MatchingEngineTest.LargeOrderSweepsMultipleLevels .........................   Passed    0.00 sec
+        Start  51: MatchingEngineTest.BuyBelowAskDoesNotMatch
+ 51/100 Test  #51: MatchingEngineTest.BuyBelowAskDoesNotMatch ................................   Passed    0.00 sec
+        Start  52: MatchingEngineTest.SellAboveBidDoesNotMatch
+ 52/100 Test  #52: MatchingEngineTest.SellAboveBidDoesNotMatch ...............................   Passed    0.00 sec
+        Start  53: MatchingEngineTest.SelfTradeIsSkippedButLaterOrderStillMatches
+ 53/100 Test  #53: MatchingEngineTest.SelfTradeIsSkippedButLaterOrderStillMatches ............   Passed    0.00 sec
+        Start  54: MatchingEngineTest.SelfTradeWithNoOtherLiquidityRestsBothOrdersUnfilled
+ 54/100 Test  #54: MatchingEngineTest.SelfTradeWithNoOtherLiquidityRestsBothOrdersUnfilled ...   Passed    0.00 sec
+        Start  55: MatchingEngineTest.SelfTradeNeverProducesUnboundedSameUserQueue
+ 55/100 Test  #55: MatchingEngineTest.SelfTradeNeverProducesUnboundedSameUserQueue ...........   Passed    0.01 sec
+        Start  56: OrderProcessorTest.RejectsOrderForUnknownUser
+ 56/100 Test  #56: OrderProcessorTest.RejectsOrderForUnknownUser .............................   Passed    0.01 sec
+        Start  57: OrderProcessorTest.RejectsInvalidQuantity
+ 57/100 Test  #57: OrderProcessorTest.RejectsInvalidQuantity .................................   Passed    0.00 sec
+        Start  58: OrderProcessorTest.RejectsInvalidPrice
+ 58/100 Test  #58: OrderProcessorTest.RejectsInvalidPrice ....................................   Passed    0.00 sec
+        Start  59: OrderProcessorTest.NewOrderGetsOrderId
+ 59/100 Test  #59: OrderProcessorTest.NewOrderGetsOrderId ....................................   Passed    0.00 sec
+        Start  60: OrderProcessorTest.GetOrderReturnsFalseForNonexistent
+ 60/100 Test  #60: OrderProcessorTest.GetOrderReturnsFalseForNonexistent .....................   Passed    0.00 sec
+        Start  61: OrderProcessorTest.GetTradeReturnsFalseForNonexistent
+ 61/100 Test  #61: OrderProcessorTest.GetTradeReturnsFalseForNonexistent .....................   Passed    0.00 sec
+        Start  62: OrderProcessorTest.PartialFillUpdatesBothOrders
+ 62/100 Test  #62: OrderProcessorTest.PartialFillUpdatesBothOrders ...........................   Passed    0.00 sec
+        Start  63: OrderProcessorTest.MultipleMatchesCreateMultipleTrades
+ 63/100 Test  #63: OrderProcessorTest.MultipleMatchesCreateMultipleTrades ....................   Passed    0.00 sec
+        Start  64: OrderProcessorTest.CancelThenPlaceNewOrder
+ 64/100 Test  #64: OrderProcessorTest.CancelThenPlaceNewOrder ................................   Passed    0.00 sec
+        Start  65: OrderProcessorTest.DoubleCancelFails
+ 65/100 Test  #65: OrderProcessorTest.DoubleCancelFails ......................................   Passed    0.00 sec
+        Start  66: OrderProcessorTest.UserOrdersTrackedCorrectly
+ 66/100 Test  #66: OrderProcessorTest.UserOrdersTrackedCorrectly .............................   Passed    0.00 sec
+        Start  67: OrderProcessorTest.UserTradesTrackedCorrectly
+ 67/100 Test  #67: OrderProcessorTest.UserTradesTrackedCorrectly .............................   Passed    0.00 sec
+        Start  68: ServerProtocolTest.ProcessNewOrderValid
+ 68/100 Test  #68: ServerProtocolTest.ProcessNewOrderValid ...................................   Passed    0.01 sec
+        Start  69: ServerProtocolTest.ProcessNewOrderUnknownUser
+ 69/100 Test  #69: ServerProtocolTest.ProcessNewOrderUnknownUser .............................   Passed    0.00 sec
+        Start  70: ServerProtocolTest.ProcessNewOrderMissingFields
+ 70/100 Test  #70: ServerProtocolTest.ProcessNewOrderMissingFields ...........................   Passed    0.00 sec
+        Start  71: ServerProtocolTest.ProcessNewOrderInvalidSide
+ 71/100 Test  #71: ServerProtocolTest.ProcessNewOrderInvalidSide .............................   Passed    0.00 sec
+        Start  72: ServerProtocolTest.ProcessNewOrderInvalidPrice
+ 72/100 Test  #72: ServerProtocolTest.ProcessNewOrderInvalidPrice ............................   Passed    0.00 sec
+        Start  73: ServerProtocolTest.ProcessNewOrderInvalidQuantity
+ 73/100 Test  #73: ServerProtocolTest.ProcessNewOrderInvalidQuantity .........................   Passed    0.00 sec
+        Start  74: ServerProtocolTest.ProcessNewOrderInvalidClientOrderId
+ 74/100 Test  #74: ServerProtocolTest.ProcessNewOrderInvalidClientOrderId ....................   Passed    0.00 sec
+        Start  75: ServerProtocolTest.ProcessNewOrderNumericOverflow
+ 75/100 Test  #75: ServerProtocolTest.ProcessNewOrderNumericOverflow .........................   Passed    0.00 sec
+        Start  76: ServerProtocolTest.NewOrderThenGetOrder
+ 76/100 Test  #76: ServerProtocolTest.NewOrderThenGetOrder ...................................   Passed    0.00 sec
+        Start  77: ServerProtocolTest.ProcessWhitespaceIsRejected
+ 77/100 Test  #77: ServerProtocolTest.ProcessWhitespaceIsRejected ............................   Passed    0.00 sec
+        Start  78: ServerProtocolTest.ProcessCancelValid
+ 78/100 Test  #78: ServerProtocolTest.ProcessCancelValid .....................................   Passed    0.00 sec
+        Start  79: ServerProtocolTest.ProcessCancelInvalidOrderId
+ 79/100 Test  #79: ServerProtocolTest.ProcessCancelInvalidOrderId ............................   Passed    0.00 sec
+        Start  80: ServerProtocolTest.ProcessCancelNonexistentOrder
+ 80/100 Test  #80: ServerProtocolTest.ProcessCancelNonexistentOrder ..........................   Passed    0.00 sec
+        Start  81: ServerProtocolTest.ProcessGetMyTradesNoTrades
+ 81/100 Test  #81: ServerProtocolTest.ProcessGetMyTradesNoTrades .............................   Passed    0.00 sec
+        Start  82: ServerProtocolTest.ProcessGetMyOrdersNoOrders
+ 82/100 Test  #82: ServerProtocolTest.ProcessGetMyOrdersNoOrders .............................   Passed    0.00 sec
+        Start  83: ServerProtocolTest.ProcessGetTradeInvalidId
+ 83/100 Test  #83: ServerProtocolTest.ProcessGetTradeInvalidId ...............................   Passed    0.00 sec
+        Start  84: ServerProtocolTest.ProcessGetTradeNonexistent
+ 84/100 Test  #84: ServerProtocolTest.ProcessGetTradeNonexistent .............................   Passed    0.00 sec
+        Start  85: ServerProtocolTest.ProcessGetOrderInvalidId
+ 85/100 Test  #85: ServerProtocolTest.ProcessGetOrderInvalidId ...............................   Passed    0.00 sec
+        Start  86: ServerProtocolTest.ProcessGetOrderNonexistent
+ 86/100 Test  #86: ServerProtocolTest.ProcessGetOrderNonexistent .............................   Passed    0.00 sec
+        Start  87: ServerProtocolTest.ProcessUnknownCommand
+ 87/100 Test  #87: ServerProtocolTest.ProcessUnknownCommand ..................................   Passed    0.00 sec
+        Start  88: ServerProtocolTest.ProcessEmptyRequest
+ 88/100 Test  #88: ServerProtocolTest.ProcessEmptyRequest ....................................   Passed    0.00 sec
+        Start  89: ServerProtocolTest.ProcessRequestWithExtraFields
+ 89/100 Test  #89: ServerProtocolTest.ProcessRequestWithExtraFields ..........................   Passed    0.00 sec
+        Start  90: FullFlowTest.CompleteLifecycle
+ 90/100 Test  #90: FullFlowTest.CompleteLifecycle ............................................   Passed    0.01 sec
+        Start  91: FullFlowTest.MultipleUsersComplexTrading
+ 91/100 Test  #91: FullFlowTest.MultipleUsersComplexTrading ..................................   Passed    0.00 sec
+        Start  92: FullFlowTest.ErrorRecovery
+ 92/100 Test  #92: FullFlowTest.ErrorRecovery ................................................   Passed    0.00 sec
+        Start  93: ServerClientTest.PlaceOrder
+ 93/100 Test  #93: ServerClientTest.PlaceOrder ...............................................   Passed    0.31 sec
+        Start  94: ServerClientTest.InvalidCommand
+ 94/100 Test  #94: ServerClientTest.InvalidCommand ...........................................   Passed    0.31 sec
+        Start  95: ServerClientTest.MultipleRequests
+ 95/100 Test  #95: ServerClientTest.MultipleRequests .........................................   Passed    0.35 sec
+        Start  96: ServerClientTest.LargeResponseFullyDelivered
+ 96/100 Test  #96: ServerClientTest.LargeResponseFullyDelivered ..............................   Passed    0.62 sec
+        Start  97: DisconnectTest.ImmediateDisconnect
+ 97/100 Test  #97: DisconnectTest.ImmediateDisconnect ........................................   Passed    0.61 sec
+        Start  98: DisconnectTest.DisconnectAfterPartialRequest
+ 98/100 Test  #98: DisconnectTest.DisconnectAfterPartialRequest ..............................   Passed    0.61 sec
+        Start  99: DisconnectTest.DisconnectMidStream
+ 99/100 Test  #99: DisconnectTest.DisconnectMidStream ........................................   Passed    0.51 sec
+        Start 100: DisconnectTest.ManyRapidConnectionsAndDisconnections
+100/100 Test #100: DisconnectTest.ManyRapidConnectionsAndDisconnections ......................   Passed    0.81 sec
+
+100% tests passed, 0 tests failed out of 100
+
+Total Test time (real) =   4.48 sec
+
+--- Running: Disconnect Test (standalone rerun, own port 18081) ---
+Running main() from /home/jk/Code/Projects/cpp-matching-engine/build/tests_benchmarks/_deps/googletest-src/googletest/src/gtest_main.cc
+[==========] Running 4 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 4 tests from DisconnectTest
+[ RUN      ] DisconnectTest.ImmediateDisconnect
+Epoll server is listening on port 18081
+[       OK ] DisconnectTest.ImmediateDisconnect (600 ms)
+[ RUN      ] DisconnectTest.DisconnectAfterPartialRequest
+Epoll server is listening on port 18081
+[       OK ] DisconnectTest.DisconnectAfterPartialRequest (601 ms)
+[ RUN      ] DisconnectTest.DisconnectMidStream
+Epoll server is listening on port 18081
+[       OK ] DisconnectTest.DisconnectMidStream (501 ms)
+[ RUN      ] DisconnectTest.ManyRapidConnectionsAndDisconnections
+Epoll server is listening on port 18081
+[       OK ] DisconnectTest.ManyRapidConnectionsAndDisconnections (802 ms)
+[----------] 4 tests from DisconnectTest (2505 ms total)
+
+[----------] Global test environment tear-down
+[==========] 4 tests from 1 test suite ran. (2505 ms total)
+[  PASSED  ] 4 tests.
+  [PASS] Disconnect Test (standalone rerun, own port 18081)
+
+==================================================
+3. TCP CLIENT SCALABILITY TEST
+   (Concurrent TCP connections)
+==================================================
+Starting server on port 8080...
+Starting server on port 8080...
+Started (PID 5293)
+
+--- Running: TCP Client Scalability Test ---
+=== TCP Client Scalability Test ===
+Target: 127.0.0.1:8080
+Clients: 64500
+Client request rate limit: 10req/s
+Duration: 120s
+
+  initiated 1000 / 64500 connections
+  initiated 2000 / 64500 connections
+  initiated 3000 / 64500 connections
+  initiated 4000 / 64500 connections
+  initiated 5000 / 64500 connections
+  initiated 6000 / 64500 connections
+  initiated 7000 / 64500 connections
+  initiated 8000 / 64500 connections
+  initiated 9000 / 64500 connections
+  initiated 10000 / 64500 connections
+  initiated 11000 / 64500 connections
+  initiated 12000 / 64500 connections
+  initiated 13000 / 64500 connections
+  initiated 14000 / 64500 connections
+  initiated 15000 / 64500 connections
+  initiated 16000 / 64500 connections
+  initiated 17000 / 64500 connections
+  initiated 18000 / 64500 connections
+  initiated 19000 / 64500 connections
+  initiated 20000 / 64500 connections
+  initiated 21000 / 64500 connections
+  initiated 22000 / 64500 connections
+  initiated 23000 / 64500 connections
+  initiated 24000 / 64500 connections
+  initiated 25000 / 64500 connections
+  initiated 26000 / 64500 connections
+  initiated 27000 / 64500 connections
+  initiated 28000 / 64500 connections
+  initiated 29000 / 64500 connections
+  initiated 30000 / 64500 connections
+  initiated 31000 / 64500 connections
+  initiated 32000 / 64500 connections
+  initiated 33000 / 64500 connections
+  initiated 34000 / 64500 connections
+  initiated 35000 / 64500 connections
+  initiated 36000 / 64500 connections
+  initiated 37000 / 64500 connections
+  initiated 38000 / 64500 connections
+  initiated 39000 / 64500 connections
+  initiated 40000 / 64500 connections
+  initiated 41000 / 64500 connections
+  initiated 42000 / 64500 connections
+  initiated 43000 / 64500 connections
+  initiated 44000 / 64500 connections
+  initiated 45000 / 64500 connections
+  initiated 46000 / 64500 connections
+  initiated 47000 / 64500 connections
+  initiated 48000 / 64500 connections
+  initiated 49000 / 64500 connections
+  initiated 50000 / 64500 connections
+  initiated 51000 / 64500 connections
+  initiated 52000 / 64500 connections
+  initiated 53000 / 64500 connections
+  initiated 54000 / 64500 connections
+  initiated 55000 / 64500 connections
+  initiated 56000 / 64500 connections
+  initiated 57000 / 64500 connections
+  initiated 58000 / 64500 connections
+  initiated 59000 / 64500 connections
+  initiated 60000 / 64500 connections
+  initiated 61000 / 64500 connections
+  initiated 62000 / 64500 connections
+  initiated 63000 / 64500 connections
+  initiated 64000 / 64500 connections
+[74s] connected=4096 ready=0 authenticating=4096 connecting=60404 failed=0 requests_sent=0 responses_received=0
+[75s] connected=24576 ready=0 authenticating=24576 connecting=39924 failed=0 requests_sent=0 responses_received=0
+[81s] connected=64500 ready=64500 authenticating=0 connecting=0 failed=0 requests_sent=1411844 responses_received=325293
+[86s] connected=64500 ready=64500 authenticating=0 connecting=0 failed=0 requests_sent=3798344 responses_received=1293238
+[92s] connected=64500 ready=64500 authenticating=0 connecting=0 failed=0 requests_sent=7281344 responses_received=2322319
+[98s] connected=64500 ready=64500 authenticating=0 connecting=0 failed=0 requests_sent=11280344 responses_received=6384426
+[105s] connected=64500 ready=64500 authenticating=0 connecting=0 failed=0 requests_sent=15408344 responses_received=8227966
+[112s] connected=64500 ready=64500 authenticating=0 connecting=0 failed=0 requests_sent=19665344 responses_received=14327740
+[118s] connected=64500 ready=64500 authenticating=0 connecting=0 failed=0 requests_sent=23793344 responses_received=16457486
+
+=== Results ===
+Target clients: 64500
+Client sockets created: 64500
+Clients ready: 64500
+Clients authenticating: 0
+Clients connecting: 0
+Failed clients: 0
+Requests sent: 28050344
+Responses received: 21706712
+Elapsed: 125.435 s
+Aggregate request rate: 223625 req/s
+Aggregate response rate: 173052 resp/s
+RESULT: PASS
+  [PASS] TCP Client Scalability Test
+Stopping server...
+Stopping server (PID 5293)...
+Stopped
+
+==================================================
+4. CHAOS TESTS
+   (Server started via manage_server.sh for this section only)
+==================================================
+Starting server on port 8080...
+Starting server on port 8080...
+Started (PID 5690)
+
+--- Running: TCP Chaos Test ---
+Connecting to 127.0.0.1:8080
+
+[1] Drip feed - one byte per send(), 5ms apart
+  PASS: single ACK received after byte-by-byte send
+
+[2] Fragmentation - request split across two writes
+  PASS: request reassembled correctly across the split
+
+[3] Fragmentation - trailing '\n' arrives separately
+  PASS: request completes once the isolated newline arrives
+
+[4] Fragmentation - line crosses the 1024-byte server read buffer
+  PASS: line reassembled correctly across buffer boundary
+
+[5] Pipelining - 4 requests in one send()
+  PASS: received exactly 4 responses for 4 pipelined requests
+  PASS: response 1 is ACK for the resting SELL
+  PASS: response 2 is ACK for the crossing BUY (FILLED)
+  PASS: response 3 is the order list
+  PASS: response 4 rejects the bogus cancel
+
+[6] Combined - pipelined requests delivered one byte at a time
+  PASS: all 3 requests survived byte-by-byte delivery in order
+  PASS: client_order_ids came back in send order
+
+[7] Half-close - request arrives before client shuts down write side
+  PASS: final request processed after client half-close
+
+[8] Oversized unterminated request
+  PASS: oversized request caused rejection/close
+
+[9] Server remains functional after oversized request
+  PASS: server still accepts normal requests
+
+==================================================
+14 passed, 0 failed
+==================================================
+  [PASS] TCP Chaos Test
+
+--- Running: Malformed Protocol Test ---
+Running malformed protocol tests against 127.0.0.1:8080
+
+[1] Random bytes test
+  PASS: server survived random bytes
+
+[2] Random string test
+  PASS: server survived random strings
+
+[3] Oversized field test
+  PASS: server handled long username
+  PASS: server handled long price
+
+[4] Special characters test
+  PASS: server survived special characters
+
+[5] Null byte test
+  PASS: server responded to null bytes
+
+[6] Server still functional test
+  PASS: server still functional after chaos tests
+
+==================================================
+7 passed, 0 failed
+==================================================
+  [PASS] Malformed Protocol Test
+Stopping server...
+Stopping server (PID 5690)...
+Stopped
+
+==================================================
+TEST SUMMARY
+==================================================
+Total test suites: 5
+Passed: 5
+Failed: 0
+
+ALL TESTS PASSED
+Running benchmarks (filter: none)...
+
+==================================================
+1. GOOGLE BENCHMARK SUITE
+   (In-process microbenchmarks, no server needed)
+==================================================
+
+Running: bench_engine_operations
+2026-09-19T15:15:20+05:30
+Running /home/jk/Code/Projects/cpp-matching-engine/build/tests_benchmarks/benchmarks/bench_engine_operations
+Run on (8 X 2542.97 MHz CPU s)
+CPU Caches:
+  L1 Data 48 KiB (x4)
+  L1 Instruction 32 KiB (x4)
+  L2 Unified 1280 KiB (x4)
+  L3 Unified 8192 KiB (x1)
+Load Average: 1.59, 0.82, 0.34
+-------------------------------------------------------------------------------------------------------------------------------------------
+Benchmark                                                                                 Time             CPU   Iterations UserCounters...
+-------------------------------------------------------------------------------------------------------------------------------------------
+EngineOperationsFixture/BM_OrderBookInsert/iterations:10000/repeats:3_mean            0.071 us        0.070 us            3 items_per_second=14.3846M/s
+EngineOperationsFixture/BM_OrderBookInsert/iterations:10000/repeats:3_median          0.069 us        0.068 us            3 items_per_second=14.6939M/s
+EngineOperationsFixture/BM_OrderBookInsert/iterations:10000/repeats:3_stddev          0.010 us        0.010 us            3 items_per_second=1.96111M/s
+EngineOperationsFixture/BM_OrderBookInsert/iterations:10000/repeats:3_cv              14.53 %         14.18 %             3 items_per_second=13.63%
+EngineOperationsFixture/BM_OrderBookLookup/iterations:100000/repeats:3_mean           0.005 us        0.005 us            3 items_per_second=197.385M/s
+EngineOperationsFixture/BM_OrderBookLookup/iterations:100000/repeats:3_median         0.005 us        0.005 us            3 items_per_second=199.034M/s
+EngineOperationsFixture/BM_OrderBookLookup/iterations:100000/repeats:3_stddev         0.000 us        0.000 us            3 items_per_second=3.1973M/s
+EngineOperationsFixture/BM_OrderBookLookup/iterations:100000/repeats:3_cv              4.30 %          1.63 %             3 items_per_second=1.62%
+EngineOperationsFixture/BM_MatchNoCross/iterations:10000/repeats:3_mean               0.157 us        0.156 us            3 items_per_second=6.4622M/s
+EngineOperationsFixture/BM_MatchNoCross/iterations:10000/repeats:3_median             0.156 us        0.154 us            3 items_per_second=6.47568M/s
+EngineOperationsFixture/BM_MatchNoCross/iterations:10000/repeats:3_stddev             0.016 us        0.016 us            3 items_per_second=650.674k/s
+EngineOperationsFixture/BM_MatchNoCross/iterations:10000/repeats:3_cv                 10.21 %         10.15 %             3 items_per_second=10.07%
+EngineOperationsFixture/BM_MatchExactCross/iterations:10000/repeats:3_mean            0.538 us        0.539 us            3 items_per_second=1.86646M/s
+EngineOperationsFixture/BM_MatchExactCross/iterations:10000/repeats:3_median          0.518 us        0.519 us            3 items_per_second=1.92523M/s
+EngineOperationsFixture/BM_MatchExactCross/iterations:10000/repeats:3_stddev          0.054 us        0.053 us            3 items_per_second=176.648k/s
+EngineOperationsFixture/BM_MatchExactCross/iterations:10000/repeats:3_cv              10.06 %          9.90 %             3 items_per_second=9.46%
+EngineOperationsFixture/BM_CancelRestingOrder/iterations:10000/repeats:3_mean         0.228 us        0.228 us            3 items_per_second=4.37905M/s
+EngineOperationsFixture/BM_CancelRestingOrder/iterations:10000/repeats:3_median       0.224 us        0.226 us            3 items_per_second=4.43252M/s
+EngineOperationsFixture/BM_CancelRestingOrder/iterations:10000/repeats:3_stddev       0.007 us        0.006 us            3 items_per_second=117.106k/s
+EngineOperationsFixture/BM_CancelRestingOrder/iterations:10000/repeats:3_cv            3.20 %          2.71 %             3 items_per_second=2.67%
+EngineOperationsFixture/BM_PriceTimePriority/iterations:5000/repeats:3_mean            1.81 us         1.80 us            3 items_per_second=559.344k/s
+EngineOperationsFixture/BM_PriceTimePriority/iterations:5000/repeats:3_median          1.90 us         1.88 us            3 items_per_second=530.95k/s
+EngineOperationsFixture/BM_PriceTimePriority/iterations:5000/repeats:3_stddev         0.195 us        0.193 us            3 items_per_second=63.4748k/s
+EngineOperationsFixture/BM_PriceTimePriority/iterations:5000/repeats:3_cv             10.75 %         10.71 %             3 items_per_second=11.35%
+EngineOperationsFixture/BM_UserAuthentication/iterations:100000/repeats:3_mean         3.03 ns         3.03 ns            3 items_per_second=330.458M/s
+EngineOperationsFixture/BM_UserAuthentication/iterations:100000/repeats:3_median       3.04 ns         3.04 ns            3 items_per_second=328.774M/s
+EngineOperationsFixture/BM_UserAuthentication/iterations:100000/repeats:3_stddev      0.027 ns        0.037 ns            3 items_per_second=4.06507M/s
+EngineOperationsFixture/BM_UserAuthentication/iterations:100000/repeats:3_cv           0.91 %          1.22 %             3 items_per_second=1.23%
+
+Running: bench_system_dependent
+2026-09-19T15:15:20+05:30
+Running /home/jk/Code/Projects/cpp-matching-engine/build/tests_benchmarks/benchmarks/bench_system_dependent
+Run on (8 X 1322.09 MHz CPU s)
+CPU Caches:
+  L1 Data 48 KiB (x4)
+  L1 Instruction 32 KiB (x4)
+  L2 Unified 1280 KiB (x4)
+  L3 Unified 8192 KiB (x1)
+Load Average: 1.59, 0.82, 0.34
+-------------------------------------------------------------------------------------------------------------
+Benchmark                                                                   Time             CPU   Iterations
+-------------------------------------------------------------------------------------------------------------
+BM_LatencyMeasurement/iterations:1000/repeats:3/manual_time               188 ns          209 ns         1000
+BM_LatencyMeasurement/iterations:1000/repeats:3/manual_time               112 ns          132 ns         1000
+BM_LatencyMeasurement/iterations:1000/repeats:3/manual_time               115 ns          135 ns         1000
+BM_LatencyMeasurement/iterations:1000/repeats:3/manual_time_mean          138 ns          159 ns            3
+BM_LatencyMeasurement/iterations:1000/repeats:3/manual_time_median        115 ns          135 ns            3
+BM_LatencyMeasurement/iterations:1000/repeats:3/manual_time_stddev       43.0 ns         43.8 ns            3
+BM_LatencyMeasurement/iterations:1000/repeats:3/manual_time_cv          31.08 %         27.62 %             3
+BM_BatchedOrderProcessing/iterations:10/repeats:3                       0.013 ms        0.013 ms           10 items_per_second=7.99527M/s
+BM_BatchedOrderProcessing/iterations:10/repeats:3                       0.011 ms        0.011 ms           10 items_per_second=8.98674M/s
+BM_BatchedOrderProcessing/iterations:10/repeats:3                       0.011 ms        0.011 ms           10 items_per_second=9.29161M/s
+BM_BatchedOrderProcessing/iterations:10/repeats:3_mean                  0.012 ms        0.011 ms            3 items_per_second=8.75787M/s
+BM_BatchedOrderProcessing/iterations:10/repeats:3_median                0.011 ms        0.011 ms            3 items_per_second=8.98674M/s
+BM_BatchedOrderProcessing/iterations:10/repeats:3_stddev                0.001 ms        0.001 ms            3 items_per_second=677.799k/s
+BM_BatchedOrderProcessing/iterations:10/repeats:3_cv                     7.57 %          8.03 %             3 items_per_second=7.74%
+
+Running: bench_throughput
+2026-09-19T15:15:20+05:30
+Running /home/jk/Code/Projects/cpp-matching-engine/build/tests_benchmarks/benchmarks/bench_throughput
+Run on (8 X 1322.09 MHz CPU s)
+CPU Caches:
+  L1 Data 48 KiB (x4)
+  L1 Instruction 32 KiB (x4)
+  L2 Unified 1280 KiB (x4)
+  L3 Unified 8192 KiB (x1)
+Load Average: 1.59, 0.82, 0.34
+--------------------------------------------------------------------------------------------------------------------------------------------
+Benchmark                                                                                  Time             CPU   Iterations UserCounters...
+--------------------------------------------------------------------------------------------------------------------------------------------
+ThroughputFixture/BM_OrderThroughput/iterations:100000/repeats:3/real_time_mean        0.171 us        0.171 us            3 items_per_second=6.19457M/s orders_per_second=6.19457M/s
+ThroughputFixture/BM_OrderThroughput/iterations:100000/repeats:3/real_time_median      0.197 us        0.196 us            3 items_per_second=5.08313M/s orders_per_second=5.08313M/s
+ThroughputFixture/BM_OrderThroughput/iterations:100000/repeats:3/real_time_stddev      0.046 us        0.046 us            3 items_per_second=1.97312M/s orders_per_second=1.97312M/s
+ThroughputFixture/BM_OrderThroughput/iterations:100000/repeats:3/real_time_cv          26.91 %         26.96 %             3 items_per_second=31.85% orders_per_second=31.85%
+ThroughputFixture/BM_TradeThroughput/iterations:100000/repeats:3/real_time_mean        0.200 us        0.199 us            3 items_per_second=5.09237M/s trades=50k trades_per_second=2.54619M/s
+ThroughputFixture/BM_TradeThroughput/iterations:100000/repeats:3/real_time_median      0.213 us        0.213 us            3 items_per_second=4.68895M/s trades=50k trades_per_second=2.34448M/s
+ThroughputFixture/BM_TradeThroughput/iterations:100000/repeats:3/real_time_stddev      0.030 us        0.030 us            3 items_per_second=822.477k/s trades=0 trades_per_second=411.239k/s
+ThroughputFixture/BM_TradeThroughput/iterations:100000/repeats:3/real_time_cv          14.83 %         14.90 %             3 items_per_second=16.15% trades=0.00% trades_per_second=16.15%
+ThroughputFixture/BM_MixedWorkload/iterations:100000/repeats:3/real_time_mean          0.154 us        0.153 us            3 cancel_rate=1.33808M/s items_per_second=6.69041M/s successful_cancels=20k
+ThroughputFixture/BM_MixedWorkload/iterations:100000/repeats:3/real_time_median        0.141 us        0.140 us            3 cancel_rate=1.42258M/s items_per_second=7.11288M/s successful_cancels=20k
+ThroughputFixture/BM_MixedWorkload/iterations:100000/repeats:3/real_time_stddev        0.033 us        0.033 us            3 cancel_rate=263.439k/s items_per_second=1.3172M/s successful_cancels=0
+ThroughputFixture/BM_MixedWorkload/iterations:100000/repeats:3/real_time_cv            21.69 %         21.72 %             3 cancel_rate=19.69% items_per_second=19.69% successful_cancels=0.00%
+
+==================================================
+2. IN-PROCESS ORDER-PROCESSING LATENCY
+   (No server needed)
+==================================================
+
+Running: order_processing_latency
+Orders         Avg (us)       Median (us)    p90 (us)       p95 (us)       p99 (us)       p99.9 (us)     p99.99 (us)    Max (us)       
+---------------------------------------------------------------------------------------------------------------------------------------
+100            0.256          0.181          0.480          1.127          2.174          2.174          2.174          2.174          
+1000           0.191          0.178          0.217          0.294          1.283          6.015          6.015          6.015          
+10000          0.189          0.177          0.193          0.220          1.101          9.134          53.123         53.123         
+100000         0.221          0.161          0.183          0.197          1.009          2.729          89.512         1771.222       
+1000000        0.221          0.161          0.183          0.199          1.081          2.810          9.528          13746.012      
+10000000       0.227          0.164          0.190          0.205          1.235          3.095          11.066         117958.193     
+
+==================================================
+3. WHOLE-SERVER LATENCY BENCHMARKS
+   Each workload is run against a fresh server
+==================================================
+
+Running: cold_server_latency (default workload, target 1,000,000 orders, 16 connections)
+Starting server on port 8080...
+Starting server on port 8080...
+Started (PID 5722)
+
+==================================================
+RUNNING COLD-STATE LATENCY BENCHMARK
+==================================================
+Target: 127.0.0.1:8080
+Tiers: 100, 1,000, 10,000, 100,000, 1,000,000
+Connections: 8
+RNG seed: 42
+Progress every: 100,000 accepted NEW orders
+Aggressive NEW probability: 35%
+
+Measurement workload weights:
+  NEW_BUY       = 20%
+  NEW_SELL      = 20%
+  CANCEL        = 15%
+  GET_ORDER     = 25%
+  GET_TRADE     = 15%
+  GET_MY_ORDERS = 3%
+  GET_MY_TRADES = 2%
+  TOTAL         = 100%
+
+=== Cold-state whole-server latency ===
+Randomized mixed workload, 8 concurrent connections, one request at a time per connection
+NEW requests contain both passive and aggressive prices to create resting and matching activity.
+Order ranges are cumulative accepted NEW requests, not live-book size.
+  ...reached 100,000 accepted NEW orders
+  ...reached 200,000 accepted NEW orders
+  ...reached 300,000 accepted NEW orders
+  ...reached 400,000 accepted NEW orders
+  ...reached 500,000 accepted NEW orders
+  ...reached 600,000 accepted NEW orders
+  ...reached 700,000 accepted NEW orders
+  ...reached 800,000 accepted NEW orders
+  ...reached 900,000 accepted NEW orders
+  ...reached 1,000,000 accepted NEW orders
+
+Cold-state latency (mixed workload over TCP)
+Cumulative NEW range        Samples     Avg (us)  Median (us)     p90 (us)     p95 (us)     p99 (us)   p99.9 (us)  p99.99 (us)     Max (us)
+-------------------------------------------------------------------------------------------------------------------------------------------
+0-100                           237       47.643       45.949       51.672       55.057       81.256       82.036       82.036       82.673
+101-1,000                      2151       41.381       41.229       46.914       48.544       52.118       57.683       58.187       60.474
+1,001-10,000                  22757       48.758       42.598       69.350       78.546      107.307      147.982      324.072      356.711
+10,001-100,000               225998      115.364       44.561      312.400      381.735      639.547      971.573     1761.252     3202.310
+100,001-1,000,000           2252647      872.353       53.705     3072.664     3904.735     6767.896    10094.731    13240.471    21743.676
+
+Wall clock: 260.0s, measured requests: 2,503,790 (9,631 req/s)
+Stopping server...
+Stopping server (PID 5722)...
+Stopped
+
+Running: cold_server_latency (large-response commands disabled)
+Starting server on port 8080...
+Starting server on port 8080...
+Started (PID 5810)
+
+==================================================
+RUNNING COLD-STATE LATENCY BENCHMARK
+==================================================
+Target: 127.0.0.1:8080
+Tiers: 100, 1,000, 10,000, 100,000, 1,000,000
+Connections: 8
+RNG seed: 42
+Progress every: 100,000 accepted NEW orders
+Aggressive NEW probability: 35%
+
+Measurement workload weights:
+  NEW_BUY       = 25%
+  NEW_SELL      = 25%
+  CANCEL        = 15%
+  GET_ORDER     = 25%
+  GET_TRADE     = 10%
+  GET_MY_ORDERS = 0%
+  GET_MY_TRADES = 0%
+  TOTAL         = 100%
+
+=== Cold-state whole-server latency ===
+Randomized mixed workload, 8 concurrent connections, one request at a time per connection
+NEW requests contain both passive and aggressive prices to create resting and matching activity.
+Order ranges are cumulative accepted NEW requests, not live-book size.
+  ...reached 100,000 accepted NEW orders
+  ...reached 200,000 accepted NEW orders
+  ...reached 300,000 accepted NEW orders
+  ...reached 400,000 accepted NEW orders
+  ...reached 500,000 accepted NEW orders
+  ...reached 600,000 accepted NEW orders
+  ...reached 700,000 accepted NEW orders
+  ...reached 800,000 accepted NEW orders
+  ...reached 900,000 accepted NEW orders
+  ...reached 1,000,000 accepted NEW orders
+
+Cold-state latency (mixed workload over TCP)
+Cumulative NEW range        Samples     Avg (us)  Median (us)     p90 (us)     p95 (us)     p99 (us)   p99.9 (us)  p99.99 (us)     Max (us)
+-------------------------------------------------------------------------------------------------------------------------------------------
+0-100                           193       45.036       42.297       51.652       61.496       87.229       87.418       87.418       90.066
+101-1,000                      1779       43.271       42.943       47.940       50.207       57.197       64.332       64.388       65.791
+1,001-10,000                  18116       40.540       38.985       45.388       47.895       57.958      157.956      272.269      273.449
+10,001-100,000               179674       42.290       40.521       48.907       50.902       55.055       80.045     1503.602     2595.970
+100,001-1,000,000           1799364       42.567       40.942       48.275       50.606       55.522       71.443      397.527    19372.170
+
+Wall clock: 10.7s, measured requests: 1,999,126 (186,519 req/s)
+Stopping server...
+Stopping server (PID 5810)...
+Stopped
+
+Running: steady_server_latency (default workload)
+Starting server on port 8080...
+Starting server on port 8080...
+Started (PID 5838)
+
+==================================================
+RUNNING WARM / STEADY-STATE LATENCY BENCHMARK
+==================================================
+Target: 127.0.0.1:8080
+State sizes: 100, 1,000, 10,000, 100,000, 1,000,000, 10,000,000
+Samples per tier: 5,000
+Warmup per tier: 200
+Measurement connections: 8
+Setup book: alternating BUY@90 / SELL@110
+Setup orders are non-crossing and remain resting.
+Aggressive NEW probability: 35%
+
+Measurement workload weights:
+  NEW_BUY       = 20%
+  NEW_SELL      = 20%
+  CANCEL        = 15%
+  GET_ORDER     = 25%
+  GET_TRADE     = 15%
+  GET_MY_ORDERS = 3%
+  GET_MY_TRADES = 2%
+  TOTAL         = 100%
+  Growing book from 0 to 100 resting orders (setup only)...
+  Measuring 100-order starting state...
+  Growing book from 100 to 1,000 resting orders (setup only)...
+  Measuring 1,000-order starting state...
+  Growing book from 1,000 to 10,000 resting orders (setup only)...
+  Measuring 10,000-order starting state...
+  Growing book from 10,000 to 100,000 resting orders (setup only)...
+  Measuring 100,000-order starting state...
+  Growing book from 100,000 to 1,000,000 resting orders (setup only)...
+  Measuring 1,000,000-order starting state...
+  Growing book from 1,000,000 to 10,000,000 resting orders (setup only)...
+  Measuring 10,000,000-order starting state...
+
+Warm/steady-state latency (mixed workload over TCP)
+Starting live orders        Samples     Avg (us)  Median (us)     p90 (us)     p95 (us)     p99 (us)   p99.9 (us)  p99.99 (us)     Max (us)
+-------------------------------------------------------------------------------------------------------------------------------------------
+100                            5000       45.520       44.961       50.845       53.245       60.227       75.984       91.368       92.509
+1,000                          5000       48.682       47.484       53.784       56.664       63.846      193.599      208.127      208.626
+10,000                         5000       48.032       46.808       53.957       56.643       62.715       72.177       84.368       85.497
+100,000                        5000       48.627       46.586       52.917       55.329       61.647      667.368      673.689      679.759
+1,000,000                      5000       51.839       50.577       56.552       58.703       62.761      410.161      429.388      434.842
+10,000,000                     5000       46.665       46.530       52.004       54.078       58.904       63.912       64.606       65.307
+Stopping server...
+Stopping server (PID 5838)...
+Stopped
+
+Running: steady_server_latency (large-response commands disabled)
+Starting server on port 8080...
+Starting server on port 8080...
+Started (PID 5922)
+
+==================================================
+RUNNING WARM / STEADY-STATE LATENCY BENCHMARK
+==================================================
+Target: 127.0.0.1:8080
+State sizes: 100, 1,000, 10,000, 100,000, 1,000,000, 10,000,000
+Samples per tier: 5,000
+Warmup per tier: 200
+Measurement connections: 8
+Setup book: alternating BUY@90 / SELL@110
+Setup orders are non-crossing and remain resting.
+Aggressive NEW probability: 35%
+
+Measurement workload weights:
+  NEW_BUY       = 25%
+  NEW_SELL      = 25%
+  CANCEL        = 15%
+  GET_ORDER     = 25%
+  GET_TRADE     = 10%
+  GET_MY_ORDERS = 0%
+  GET_MY_TRADES = 0%
+  TOTAL         = 100%
+  Growing book from 0 to 100 resting orders (setup only)...
+  Measuring 100-order starting state...
+  Growing book from 100 to 1,000 resting orders (setup only)...
+  Measuring 1,000-order starting state...
+  Growing book from 1,000 to 10,000 resting orders (setup only)...
+  Measuring 10,000-order starting state...
+  Growing book from 10,000 to 100,000 resting orders (setup only)...
+  Measuring 100,000-order starting state...
+  Growing book from 100,000 to 1,000,000 resting orders (setup only)...
+  Measuring 1,000,000-order starting state...
+  Growing book from 1,000,000 to 10,000,000 resting orders (setup only)...
+  Measuring 10,000,000-order starting state...
+
+Warm/steady-state latency (mixed workload over TCP)
+Starting live orders        Samples     Avg (us)  Median (us)     p90 (us)     p95 (us)     p99 (us)   p99.9 (us)  p99.99 (us)     Max (us)
+-------------------------------------------------------------------------------------------------------------------------------------------
+100                            5000       40.492       38.399       48.222       50.258       55.469       73.492       75.262       76.084
+1,000                          5000       40.296       38.216       45.602       52.027       60.402      153.190      160.449      160.787
+10,000                         5000       50.339       49.952       53.893       55.825       65.245       98.200      112.528      117.768
+100,000                        5000       42.415       41.687       44.222       45.423       48.855      380.958      403.917      409.075
+1,000,000                      5000       45.551       45.457       47.996       48.878       51.549       58.789       59.605       60.369
+10,000,000                     5000       37.281       37.113       39.308       40.301       43.290       49.125       54.215       56.796
+Stopping server...
+Stopping server (PID 5922)...
+Stopped
+
+All whole-server latency benchmarks completed.
+
+==================================================
+ RUNNING ALL TESTS AND BENCHMARKS (ASan + UBSan)  
+==================================================
+Running tests with ASan+UBSan...
+Test project /home/jk/Code/Projects/cpp-matching-engine/build/asan
+        Start   1: OrderBookTest.AddOrderAssignsSequentialIds
+  1/100 Test   #1: OrderBookTest.AddOrderAssignsSequentialIds ................................   Passed    0.02 sec
+        Start   2: OrderBookTest.GetOrderReturnsCorrectData
+  2/100 Test   #2: OrderBookTest.GetOrderReturnsCorrectData ..................................   Passed    0.01 sec
+        Start   3: OrderBookTest.ReduceRemainingDecreasesQuantity
+  3/100 Test   #3: OrderBookTest.ReduceRemainingDecreasesQuantity ............................   Passed    0.01 sec
+        Start   4: OrderBookTest.ReduceRemainingDoesNotGoNegative
+  4/100 Test   #4: OrderBookTest.ReduceRemainingDoesNotGoNegative ............................   Passed    0.01 sec
+        Start   5: OrderBookTest.UpdateStatusChangesOrderStatus
+  5/100 Test   #5: OrderBookTest.UpdateStatusChangesOrderStatus ..............................   Passed    0.01 sec
+        Start   6: OrderBookTest.GetUserIdReturnsCorrectUser
+  6/100 Test   #6: OrderBookTest.GetUserIdReturnsCorrectUser .................................   Passed    0.01 sec
+        Start   7: OrderBookTest.GetUserIdForNonexistentOrder
+  7/100 Test   #7: OrderBookTest.GetUserIdForNonexistentOrder ................................   Passed    0.01 sec
+        Start   8: OrderBookTest.ExistsReturnsFalseForNonexistent
+  8/100 Test   #8: OrderBookTest.ExistsReturnsFalseForNonexistent ............................   Passed    0.01 sec
+        Start   9: OrderBookTest.HandlesManyOrders
+  9/100 Test   #9: OrderBookTest.HandlesManyOrders ...........................................   Passed    0.01 sec
+        Start  10: TradeBookTest.AddTradeAssignsSequentialIds
+ 10/100 Test  #10: TradeBookTest.AddTradeAssignsSequentialIds ................................   Passed    0.02 sec
+        Start  11: TradeBookTest.GetTradeReturnsCorrectData
+ 11/100 Test  #11: TradeBookTest.GetTradeReturnsCorrectData ..................................   Passed    0.01 sec
+        Start  12: TradeBookTest.ExistsReturnsFalseForNonexistent
+ 12/100 Test  #12: TradeBookTest.ExistsReturnsFalseForNonexistent ............................   Passed    0.01 sec
+        Start  13: TradeBookTest.HandlesManyTrades
+ 13/100 Test  #13: TradeBookTest.HandlesManyTrades ...........................................   Passed    0.01 sec
+        Start  14: UserBookTest.RegisterUserAssignsSequentialIds
+ 14/100 Test  #14: UserBookTest.RegisterUserAssignsSequentialIds .............................   Passed    0.02 sec
+        Start  15: UserBookTest.AuthenticateUserWithCorrectPassword
+ 15/100 Test  #15: UserBookTest.AuthenticateUserWithCorrectPassword ..........................   Passed    0.01 sec
+        Start  16: UserBookTest.AuthenticateUserWithWrongPassword
+ 16/100 Test  #16: UserBookTest.AuthenticateUserWithWrongPassword ............................   Passed    0.01 sec
+        Start  17: UserBookTest.AuthenticateNonexistentUser
+ 17/100 Test  #17: UserBookTest.AuthenticateNonexistentUser ..................................   Passed    0.01 sec
+        Start  18: UserBookTest.RecordOrderAddsToUserOrders
+ 18/100 Test  #18: UserBookTest.RecordOrderAddsToUserOrders ..................................   Passed    0.01 sec
+        Start  19: UserBookTest.RecordTradeAddsToUserTrades
+ 19/100 Test  #19: UserBookTest.RecordTradeAddsToUserTrades ..................................   Passed    0.01 sec
+        Start  20: UserBookTest.GetUserNameReturnsCorrectName
+ 20/100 Test  #20: UserBookTest.GetUserNameReturnsCorrectName ................................   Passed    0.01 sec
+        Start  21: UserBookTest.GetUserNameForNonexistentReturnsEmpty
+ 21/100 Test  #21: UserBookTest.GetUserNameForNonexistentReturnsEmpty ........................   Passed    0.01 sec
+        Start  22: UtilsTest.NextFieldParsesCorrectly
+ 22/100 Test  #22: UtilsTest.NextFieldParsesCorrectly ........................................   Passed    0.02 sec
+        Start  23: UtilsTest.NextFieldHandlesEmptyFields
+ 23/100 Test  #23: UtilsTest.NextFieldHandlesEmptyFields .....................................   Passed    0.01 sec
+        Start  24: UtilsTest.NextFieldHandlesNoPipes
+ 24/100 Test  #24: UtilsTest.NextFieldHandlesNoPipes .........................................   Passed    0.01 sec
+        Start  25: UtilsTest.ParseUint64ValidNumbers
+ 25/100 Test  #25: UtilsTest.ParseUint64ValidNumbers .........................................   Passed    0.01 sec
+        Start  26: UtilsTest.ParseUint64InvalidNumbers
+ 26/100 Test  #26: UtilsTest.ParseUint64InvalidNumbers .......................................   Passed    0.01 sec
+        Start  27: UtilsTest.JoinVectorEmpty
+ 27/100 Test  #27: UtilsTest.JoinVectorEmpty .................................................   Passed    0.01 sec
+        Start  28: UtilsTest.JoinVectorSingleElement
+ 28/100 Test  #28: UtilsTest.JoinVectorSingleElement .........................................   Passed    0.01 sec
+        Start  29: UtilsTest.JoinVectorMultipleElements
+ 29/100 Test  #29: UtilsTest.JoinVectorMultipleElements ......................................   Passed    0.01 sec
+        Start  30: UtilsTest.OrderStatusToString
+ 30/100 Test  #30: UtilsTest.OrderStatusToString .............................................   Passed    0.01 sec
+        Start  31: UtilsTest.TrimNewline
+ 31/100 Test  #31: UtilsTest.TrimNewline .....................................................   Passed    0.01 sec
+        Start  32: MatchingEngineTest.RestingOrderWithNoMatchStaysNew
+ 32/100 Test  #32: MatchingEngineTest.RestingOrderWithNoMatchStaysNew ........................   Passed    0.02 sec
+        Start  33: MatchingEngineTest.ExactMatchFullyFillsBothOrders
+ 33/100 Test  #33: MatchingEngineTest.ExactMatchFullyFillsBothOrders .........................   Passed    0.01 sec
+        Start  34: MatchingEngineTest.PartialFillLeavesRemainderResting
+ 34/100 Test  #34: MatchingEngineTest.PartialFillLeavesRemainderResting ......................   Passed    0.01 sec
+        Start  35: MatchingEngineTest.BestPriceMatchesFirst
+ 35/100 Test  #35: MatchingEngineTest.BestPriceMatchesFirst ..................................   Passed    0.01 sec
+        Start  36: MatchingEngineTest.SamePriceEarlierOrderMatchesFirst
+ 36/100 Test  #36: MatchingEngineTest.SamePriceEarlierOrderMatchesFirst ......................   Passed    0.01 sec
+        Start  37: MatchingEngineTest.PartialFillPreservesTimePriority
+ 37/100 Test  #37: MatchingEngineTest.PartialFillPreservesTimePriority .......................   Passed    0.01 sec
+        Start  38: MatchingEngineTest.CancelOwnRestingOrderSucceeds
+ 38/100 Test  #38: MatchingEngineTest.CancelOwnRestingOrderSucceeds ..........................   Passed    0.01 sec
+        Start  39: MatchingEngineTest.CancelByNonOwnerIsUnauthorized
+ 39/100 Test  #39: MatchingEngineTest.CancelByNonOwnerIsUnauthorized .........................   Passed    0.01 sec
+        Start  40: MatchingEngineTest.CancelNonexistentOrderReturnsNotFound
+ 40/100 Test  #40: MatchingEngineTest.CancelNonexistentOrderReturnsNotFound ..................   Passed    0.01 sec
+        Start  41: MatchingEngineTest.CancelAlreadyFilledOrderFails
+ 41/100 Test  #41: MatchingEngineTest.CancelAlreadyFilledOrderFails ..........................   Passed    0.01 sec
+        Start  42: MatchingEngineTest.ZeroQuantityIsRejected
+ 42/100 Test  #42: MatchingEngineTest.ZeroQuantityIsRejected .................................   Passed    0.01 sec
+        Start  43: MatchingEngineTest.AuthenticateWithCorrectPasswordSucceeds
+ 43/100 Test  #43: MatchingEngineTest.AuthenticateWithCorrectPasswordSucceeds ................   Passed    0.01 sec
+        Start  44: MatchingEngineTest.AuthenticateWithWrongPasswordFails
+ 44/100 Test  #44: MatchingEngineTest.AuthenticateWithWrongPasswordFails .....................   Passed    0.01 sec
+        Start  45: MatchingEngineTest.AuthenticateNonexistentUserFails
+ 45/100 Test  #45: MatchingEngineTest.AuthenticateNonexistentUserFails .......................   Passed    0.01 sec
+        Start  46: MatchingEngineTest.MultiplePriceLevelsStackedFill
+ 46/100 Test  #46: MatchingEngineTest.MultiplePriceLevelsStackedFill .........................   Passed    0.01 sec
+        Start  47: MatchingEngineTest.CancelledOrderNeverMatchesAgain
+ 47/100 Test  #47: MatchingEngineTest.CancelledOrderNeverMatchesAgain ........................   Passed    0.01 sec
+        Start  48: MatchingEngineTest.TradeParticipantsBookkeepingUpdated
+ 48/100 Test  #48: MatchingEngineTest.TradeParticipantsBookkeepingUpdated ....................   Passed    0.01 sec
+        Start  49: MatchingEngineTest.NotFoundCancelHasDefinedStatus
+ 49/100 Test  #49: MatchingEngineTest.NotFoundCancelHasDefinedStatus .........................   Passed    0.01 sec
+        Start  50: MatchingEngineTest.LargeOrderSweepsMultipleLevels
+ 50/100 Test  #50: MatchingEngineTest.LargeOrderSweepsMultipleLevels .........................   Passed    0.01 sec
+        Start  51: MatchingEngineTest.BuyBelowAskDoesNotMatch
+ 51/100 Test  #51: MatchingEngineTest.BuyBelowAskDoesNotMatch ................................   Passed    0.01 sec
+        Start  52: MatchingEngineTest.SellAboveBidDoesNotMatch
+ 52/100 Test  #52: MatchingEngineTest.SellAboveBidDoesNotMatch ...............................   Passed    0.01 sec
+        Start  53: MatchingEngineTest.SelfTradeIsSkippedButLaterOrderStillMatches
+ 53/100 Test  #53: MatchingEngineTest.SelfTradeIsSkippedButLaterOrderStillMatches ............   Passed    0.01 sec
+        Start  54: MatchingEngineTest.SelfTradeWithNoOtherLiquidityRestsBothOrdersUnfilled
+ 54/100 Test  #54: MatchingEngineTest.SelfTradeWithNoOtherLiquidityRestsBothOrdersUnfilled ...   Passed    0.01 sec
+        Start  55: MatchingEngineTest.SelfTradeNeverProducesUnboundedSameUserQueue
+ 55/100 Test  #55: MatchingEngineTest.SelfTradeNeverProducesUnboundedSameUserQueue ...........   Passed    0.05 sec
+        Start  56: OrderProcessorTest.RejectsOrderForUnknownUser
+ 56/100 Test  #56: OrderProcessorTest.RejectsOrderForUnknownUser .............................   Passed    0.02 sec
+        Start  57: OrderProcessorTest.RejectsInvalidQuantity
+ 57/100 Test  #57: OrderProcessorTest.RejectsInvalidQuantity .................................   Passed    0.01 sec
+        Start  58: OrderProcessorTest.RejectsInvalidPrice
+ 58/100 Test  #58: OrderProcessorTest.RejectsInvalidPrice ....................................   Passed    0.01 sec
+        Start  59: OrderProcessorTest.NewOrderGetsOrderId
+ 59/100 Test  #59: OrderProcessorTest.NewOrderGetsOrderId ....................................   Passed    0.01 sec
+        Start  60: OrderProcessorTest.GetOrderReturnsFalseForNonexistent
+ 60/100 Test  #60: OrderProcessorTest.GetOrderReturnsFalseForNonexistent .....................   Passed    0.01 sec
+        Start  61: OrderProcessorTest.GetTradeReturnsFalseForNonexistent
+ 61/100 Test  #61: OrderProcessorTest.GetTradeReturnsFalseForNonexistent .....................   Passed    0.01 sec
+        Start  62: OrderProcessorTest.PartialFillUpdatesBothOrders
+ 62/100 Test  #62: OrderProcessorTest.PartialFillUpdatesBothOrders ...........................   Passed    0.01 sec
+        Start  63: OrderProcessorTest.MultipleMatchesCreateMultipleTrades
+ 63/100 Test  #63: OrderProcessorTest.MultipleMatchesCreateMultipleTrades ....................   Passed    0.01 sec
+        Start  64: OrderProcessorTest.CancelThenPlaceNewOrder
+ 64/100 Test  #64: OrderProcessorTest.CancelThenPlaceNewOrder ................................   Passed    0.01 sec
+        Start  65: OrderProcessorTest.DoubleCancelFails
+ 65/100 Test  #65: OrderProcessorTest.DoubleCancelFails ......................................   Passed    0.01 sec
+        Start  66: OrderProcessorTest.UserOrdersTrackedCorrectly
+ 66/100 Test  #66: OrderProcessorTest.UserOrdersTrackedCorrectly .............................   Passed    0.01 sec
+        Start  67: OrderProcessorTest.UserTradesTrackedCorrectly
+ 67/100 Test  #67: OrderProcessorTest.UserTradesTrackedCorrectly .............................   Passed    0.01 sec
+        Start  68: ServerProtocolTest.ProcessNewOrderValid
+ 68/100 Test  #68: ServerProtocolTest.ProcessNewOrderValid ...................................   Passed    0.02 sec
+        Start  69: ServerProtocolTest.ProcessNewOrderUnknownUser
+ 69/100 Test  #69: ServerProtocolTest.ProcessNewOrderUnknownUser .............................   Passed    0.01 sec
+        Start  70: ServerProtocolTest.ProcessNewOrderMissingFields
+ 70/100 Test  #70: ServerProtocolTest.ProcessNewOrderMissingFields ...........................   Passed    0.01 sec
+        Start  71: ServerProtocolTest.ProcessNewOrderInvalidSide
+ 71/100 Test  #71: ServerProtocolTest.ProcessNewOrderInvalidSide .............................   Passed    0.01 sec
+        Start  72: ServerProtocolTest.ProcessNewOrderInvalidPrice
+ 72/100 Test  #72: ServerProtocolTest.ProcessNewOrderInvalidPrice ............................   Passed    0.01 sec
+        Start  73: ServerProtocolTest.ProcessNewOrderInvalidQuantity
+ 73/100 Test  #73: ServerProtocolTest.ProcessNewOrderInvalidQuantity .........................   Passed    0.01 sec
+        Start  74: ServerProtocolTest.ProcessNewOrderInvalidClientOrderId
+ 74/100 Test  #74: ServerProtocolTest.ProcessNewOrderInvalidClientOrderId ....................   Passed    0.01 sec
+        Start  75: ServerProtocolTest.ProcessNewOrderNumericOverflow
+ 75/100 Test  #75: ServerProtocolTest.ProcessNewOrderNumericOverflow .........................   Passed    0.01 sec
+        Start  76: ServerProtocolTest.NewOrderThenGetOrder
+ 76/100 Test  #76: ServerProtocolTest.NewOrderThenGetOrder ...................................   Passed    0.01 sec
+        Start  77: ServerProtocolTest.ProcessWhitespaceIsRejected
+ 77/100 Test  #77: ServerProtocolTest.ProcessWhitespaceIsRejected ............................   Passed    0.01 sec
+        Start  78: ServerProtocolTest.ProcessCancelValid
+ 78/100 Test  #78: ServerProtocolTest.ProcessCancelValid .....................................   Passed    0.01 sec
+        Start  79: ServerProtocolTest.ProcessCancelInvalidOrderId
+ 79/100 Test  #79: ServerProtocolTest.ProcessCancelInvalidOrderId ............................   Passed    0.01 sec
+        Start  80: ServerProtocolTest.ProcessCancelNonexistentOrder
+ 80/100 Test  #80: ServerProtocolTest.ProcessCancelNonexistentOrder ..........................   Passed    0.01 sec
+        Start  81: ServerProtocolTest.ProcessGetMyTradesNoTrades
+ 81/100 Test  #81: ServerProtocolTest.ProcessGetMyTradesNoTrades .............................   Passed    0.01 sec
+        Start  82: ServerProtocolTest.ProcessGetMyOrdersNoOrders
+ 82/100 Test  #82: ServerProtocolTest.ProcessGetMyOrdersNoOrders .............................   Passed    0.01 sec
+        Start  83: ServerProtocolTest.ProcessGetTradeInvalidId
+ 83/100 Test  #83: ServerProtocolTest.ProcessGetTradeInvalidId ...............................   Passed    0.01 sec
+        Start  84: ServerProtocolTest.ProcessGetTradeNonexistent
+ 84/100 Test  #84: ServerProtocolTest.ProcessGetTradeNonexistent .............................   Passed    0.01 sec
+        Start  85: ServerProtocolTest.ProcessGetOrderInvalidId
+ 85/100 Test  #85: ServerProtocolTest.ProcessGetOrderInvalidId ...............................   Passed    0.01 sec
+        Start  86: ServerProtocolTest.ProcessGetOrderNonexistent
+ 86/100 Test  #86: ServerProtocolTest.ProcessGetOrderNonexistent .............................   Passed    0.01 sec
+        Start  87: ServerProtocolTest.ProcessUnknownCommand
+ 87/100 Test  #87: ServerProtocolTest.ProcessUnknownCommand ..................................   Passed    0.01 sec
+        Start  88: ServerProtocolTest.ProcessEmptyRequest
+ 88/100 Test  #88: ServerProtocolTest.ProcessEmptyRequest ....................................   Passed    0.01 sec
+        Start  89: ServerProtocolTest.ProcessRequestWithExtraFields
+ 89/100 Test  #89: ServerProtocolTest.ProcessRequestWithExtraFields ..........................   Passed    0.01 sec
+        Start  90: FullFlowTest.CompleteLifecycle
+ 90/100 Test  #90: FullFlowTest.CompleteLifecycle ............................................   Passed    0.02 sec
+        Start  91: FullFlowTest.MultipleUsersComplexTrading
+ 91/100 Test  #91: FullFlowTest.MultipleUsersComplexTrading ..................................   Passed    0.01 sec
+        Start  92: FullFlowTest.ErrorRecovery
+ 92/100 Test  #92: FullFlowTest.ErrorRecovery ................................................   Passed    0.01 sec
+        Start  93: ServerClientTest.PlaceOrder
+ 93/100 Test  #93: ServerClientTest.PlaceOrder ...............................................   Passed    0.32 sec
+        Start  94: ServerClientTest.InvalidCommand
+ 94/100 Test  #94: ServerClientTest.InvalidCommand ...........................................   Passed    0.31 sec
+        Start  95: ServerClientTest.MultipleRequests
+ 95/100 Test  #95: ServerClientTest.MultipleRequests .........................................   Passed    0.35 sec
+        Start  96: ServerClientTest.LargeResponseFullyDelivered
+ 96/100 Test  #96: ServerClientTest.LargeResponseFullyDelivered ..............................   Passed    0.66 sec
+        Start  97: DisconnectTest.ImmediateDisconnect
+ 97/100 Test  #97: DisconnectTest.ImmediateDisconnect ........................................   Passed    0.62 sec
+        Start  98: DisconnectTest.DisconnectAfterPartialRequest
+ 98/100 Test  #98: DisconnectTest.DisconnectAfterPartialRequest ..............................   Passed    0.61 sec
+        Start  99: DisconnectTest.DisconnectMidStream
+ 99/100 Test  #99: DisconnectTest.DisconnectMidStream ........................................   Passed    0.51 sec
+        Start 100: DisconnectTest.ManyRapidConnectionsAndDisconnections
+100/100 Test #100: DisconnectTest.ManyRapidConnectionsAndDisconnections ......................   Passed    0.81 sec
+
+100% tests passed, 0 tests failed out of 100
+
+Total Test time (real) =   5.42 sec
+
+Running benchmarks with ASan+UBSan...
+
+Running: bench_engine_operations
+2026-09-19T15:27:00+05:30
+Running /home/jk/Code/Projects/cpp-matching-engine/build/asan/benchmarks/bench_engine_operations
+Run on (8 X 3999.96 MHz CPU s)
+CPU Caches:
+  L1 Data 48 KiB (x4)
+  L1 Instruction 32 KiB (x4)
+  L2 Unified 1280 KiB (x4)
+  L3 Unified 8192 KiB (x1)
+Load Average: 0.06, 0.41, 0.49
+***WARNING*** Library was built as DEBUG. Timings may be affected.
+-------------------------------------------------------------------------------------------------------------------------------------------
+Benchmark                                                                                 Time             CPU   Iterations UserCounters...
+-------------------------------------------------------------------------------------------------------------------------------------------
+EngineOperationsFixture/BM_OrderBookInsert/iterations:10000/repeats:3_mean            0.413 us        0.411 us            3 items_per_second=2.46091M/s
+EngineOperationsFixture/BM_OrderBookInsert/iterations:10000/repeats:3_median          0.382 us        0.381 us            3 items_per_second=2.6252M/s
+EngineOperationsFixture/BM_OrderBookInsert/iterations:10000/repeats:3_stddev          0.057 us        0.057 us            3 items_per_second=315.612k/s
+EngineOperationsFixture/BM_OrderBookInsert/iterations:10000/repeats:3_cv              13.79 %         13.84 %             3 items_per_second=12.82%
+EngineOperationsFixture/BM_OrderBookLookup/iterations:100000/repeats:3_mean           0.065 us        0.065 us            3 items_per_second=15.4995M/s
+EngineOperationsFixture/BM_OrderBookLookup/iterations:100000/repeats:3_median         0.063 us        0.063 us            3 items_per_second=15.7983M/s
+EngineOperationsFixture/BM_OrderBookLookup/iterations:100000/repeats:3_stddev         0.003 us        0.003 us            3 items_per_second=631.329k/s
+EngineOperationsFixture/BM_OrderBookLookup/iterations:100000/repeats:3_cv              4.23 %          4.17 %             3 items_per_second=4.07%
+EngineOperationsFixture/BM_MatchNoCross/iterations:10000/repeats:3_mean                1.59 us         1.59 us            3 items_per_second=630.56k/s
+EngineOperationsFixture/BM_MatchNoCross/iterations:10000/repeats:3_median              1.58 us         1.57 us            3 items_per_second=635.2k/s
+EngineOperationsFixture/BM_MatchNoCross/iterations:10000/repeats:3_stddev             0.042 us        0.042 us            3 items_per_second=16.6762k/s
+EngineOperationsFixture/BM_MatchNoCross/iterations:10000/repeats:3_cv                  2.63 %          2.67 %             3 items_per_second=2.64%
+EngineOperationsFixture/BM_MatchExactCross/iterations:10000/repeats:3_mean             3.76 us         3.76 us            3 items_per_second=266.351k/s
+EngineOperationsFixture/BM_MatchExactCross/iterations:10000/repeats:3_median           3.73 us         3.72 us            3 items_per_second=268.543k/s
+EngineOperationsFixture/BM_MatchExactCross/iterations:10000/repeats:3_stddev          0.060 us        0.061 us            3 items_per_second=4.28092k/s
+EngineOperationsFixture/BM_MatchExactCross/iterations:10000/repeats:3_cv               1.59 %          1.62 %             3 items_per_second=1.61%
+EngineOperationsFixture/BM_CancelRestingOrder/iterations:10000/repeats:3_mean          1.40 us         1.39 us            3 items_per_second=719.02k/s
+EngineOperationsFixture/BM_CancelRestingOrder/iterations:10000/repeats:3_median        1.40 us         1.39 us            3 items_per_second=719.513k/s
+EngineOperationsFixture/BM_CancelRestingOrder/iterations:10000/repeats:3_stddev       0.008 us        0.006 us            3 items_per_second=3.23208k/s
+EngineOperationsFixture/BM_CancelRestingOrder/iterations:10000/repeats:3_cv            0.60 %          0.45 %             3 items_per_second=0.45%
+EngineOperationsFixture/BM_PriceTimePriority/iterations:5000/repeats:3_mean            20.8 us         20.8 us            3 items_per_second=48.1634k/s
+EngineOperationsFixture/BM_PriceTimePriority/iterations:5000/repeats:3_median          20.9 us         20.9 us            3 items_per_second=47.9116k/s
+EngineOperationsFixture/BM_PriceTimePriority/iterations:5000/repeats:3_stddev         0.364 us        0.364 us            3 items_per_second=849.428/s
+EngineOperationsFixture/BM_PriceTimePriority/iterations:5000/repeats:3_cv              1.75 %          1.75 %             3 items_per_second=1.76%
+EngineOperationsFixture/BM_UserAuthentication/iterations:100000/repeats:3_mean          101 ns          101 ns            3 items_per_second=9.94367M/s
+EngineOperationsFixture/BM_UserAuthentication/iterations:100000/repeats:3_median        101 ns          101 ns            3 items_per_second=9.9447M/s
+EngineOperationsFixture/BM_UserAuthentication/iterations:100000/repeats:3_stddev      0.257 ns        0.266 ns            3 items_per_second=26.3128k/s
+EngineOperationsFixture/BM_UserAuthentication/iterations:100000/repeats:3_cv           0.25 %          0.26 %             3 items_per_second=0.26%
+
+Running: bench_system_dependent
+2026-09-19T15:27:01+05:30
+Running /home/jk/Code/Projects/cpp-matching-engine/build/asan/benchmarks/bench_system_dependent
+Run on (8 X 400 MHz CPU s)
+CPU Caches:
+  L1 Data 48 KiB (x4)
+  L1 Instruction 32 KiB (x4)
+  L2 Unified 1280 KiB (x4)
+  L3 Unified 8192 KiB (x1)
+Load Average: 0.06, 0.41, 0.49
+***WARNING*** Library was built as DEBUG. Timings may be affected.
+-------------------------------------------------------------------------------------------------------------
+Benchmark                                                                   Time             CPU   Iterations
+-------------------------------------------------------------------------------------------------------------
+BM_LatencyMeasurement/iterations:1000/repeats:3/manual_time              3142 ns         3167 ns         1000
+BM_LatencyMeasurement/iterations:1000/repeats:3/manual_time              1530 ns         1579 ns         1000
+BM_LatencyMeasurement/iterations:1000/repeats:3/manual_time              1596 ns         1639 ns         1000
+BM_LatencyMeasurement/iterations:1000/repeats:3/manual_time_mean         2089 ns         2128 ns            3
+BM_LatencyMeasurement/iterations:1000/repeats:3/manual_time_median       1596 ns         1639 ns            3
+BM_LatencyMeasurement/iterations:1000/repeats:3/manual_time_stddev        912 ns          900 ns            3
+BM_LatencyMeasurement/iterations:1000/repeats:3/manual_time_cv          43.66 %         42.28 %             3
+BM_BatchedOrderProcessing/iterations:10/repeats:3                       0.177 ms        0.176 ms           10 items_per_second=568.352k/s
+BM_BatchedOrderProcessing/iterations:10/repeats:3                       0.176 ms        0.175 ms           10 items_per_second=572.293k/s
+BM_BatchedOrderProcessing/iterations:10/repeats:3                       0.178 ms        0.178 ms           10 items_per_second=563.128k/s
+BM_BatchedOrderProcessing/iterations:10/repeats:3_mean                  0.177 ms        0.176 ms            3 items_per_second=567.924k/s
+BM_BatchedOrderProcessing/iterations:10/repeats:3_median                0.177 ms        0.176 ms            3 items_per_second=568.352k/s
+BM_BatchedOrderProcessing/iterations:10/repeats:3_stddev                0.001 ms        0.001 ms            3 items_per_second=4.59734k/s
+BM_BatchedOrderProcessing/iterations:10/repeats:3_cv                     0.76 %          0.81 %             3 items_per_second=0.81%
+
+Running: bench_throughput
+2026-09-19T15:27:01+05:30
+Running /home/jk/Code/Projects/cpp-matching-engine/build/asan/benchmarks/bench_throughput
+Run on (8 X 399.764 MHz CPU s)
+CPU Caches:
+  L1 Data 48 KiB (x4)
+  L1 Instruction 32 KiB (x4)
+  L2 Unified 1280 KiB (x4)
+  L3 Unified 8192 KiB (x1)
+Load Average: 0.06, 0.41, 0.49
+***WARNING*** Library was built as DEBUG. Timings may be affected.
+--------------------------------------------------------------------------------------------------------------------------------------------
+Benchmark                                                                                  Time             CPU   Iterations UserCounters...
+--------------------------------------------------------------------------------------------------------------------------------------------
+ThroughputFixture/BM_OrderThroughput/iterations:100000/repeats:3/real_time_mean         1.43 us         1.43 us            3 items_per_second=698.829k/s orders_per_second=698.829k/s
+ThroughputFixture/BM_OrderThroughput/iterations:100000/repeats:3/real_time_median       1.44 us         1.44 us            3 items_per_second=693.158k/s orders_per_second=693.158k/s
+ThroughputFixture/BM_OrderThroughput/iterations:100000/repeats:3/real_time_stddev      0.056 us        0.056 us            3 items_per_second=27.6704k/s orders_per_second=27.6704k/s
+ThroughputFixture/BM_OrderThroughput/iterations:100000/repeats:3/real_time_cv           3.92 %          3.91 %             3 items_per_second=3.96% orders_per_second=3.96%
+ThroughputFixture/BM_TradeThroughput/iterations:100000/repeats:3/real_time_mean         2.43 us         2.42 us            3 items_per_second=411.837k/s trades=50k trades_per_second=205.918k/s
+ThroughputFixture/BM_TradeThroughput/iterations:100000/repeats:3/real_time_median       2.45 us         2.44 us            3 items_per_second=408.213k/s trades=50k trades_per_second=204.106k/s
+ThroughputFixture/BM_TradeThroughput/iterations:100000/repeats:3/real_time_stddev      0.043 us        0.042 us            3 items_per_second=7.28336k/s trades=0 trades_per_second=3.64168k/s
+ThroughputFixture/BM_TradeThroughput/iterations:100000/repeats:3/real_time_cv           1.75 %          1.74 %             3 items_per_second=1.77% trades=0.00% trades_per_second=1.77%
+ThroughputFixture/BM_MixedWorkload/iterations:100000/repeats:3/real_time_mean           1.39 us         1.39 us            3 cancel_rate=143.598k/s items_per_second=717.989k/s successful_cancels=20k
+ThroughputFixture/BM_MixedWorkload/iterations:100000/repeats:3/real_time_median         1.37 us         1.37 us            3 cancel_rate=145.628k/s items_per_second=728.139k/s successful_cancels=20k
+ThroughputFixture/BM_MixedWorkload/iterations:100000/repeats:3/real_time_stddev        0.037 us        0.037 us            3 cancel_rate=3.73441k/s items_per_second=18.672k/s successful_cancels=0
+ThroughputFixture/BM_MixedWorkload/iterations:100000/repeats:3/real_time_cv             2.64 %          2.66 %             3 cancel_rate=2.60% items_per_second=2.60% successful_cancels=0.00%
+
+==================================================
+ RUNNING ALL TESTS AND BENCHMARKS (TSan)          
+==================================================
+Running tests with ThreadSanitizer...
+Test project /home/jk/Code/Projects/cpp-matching-engine/build/tsan
+        Start   1: OrderBookTest.AddOrderAssignsSequentialIds
+  1/100 Test   #1: OrderBookTest.AddOrderAssignsSequentialIds ................................   Passed    0.01 sec
+        Start   2: OrderBookTest.GetOrderReturnsCorrectData
+  2/100 Test   #2: OrderBookTest.GetOrderReturnsCorrectData ..................................   Passed    0.01 sec
+        Start   3: OrderBookTest.ReduceRemainingDecreasesQuantity
+  3/100 Test   #3: OrderBookTest.ReduceRemainingDecreasesQuantity ............................   Passed    0.01 sec
+        Start   4: OrderBookTest.ReduceRemainingDoesNotGoNegative
+  4/100 Test   #4: OrderBookTest.ReduceRemainingDoesNotGoNegative ............................   Passed    0.01 sec
+        Start   5: OrderBookTest.UpdateStatusChangesOrderStatus
+  5/100 Test   #5: OrderBookTest.UpdateStatusChangesOrderStatus ..............................   Passed    0.01 sec
+        Start   6: OrderBookTest.GetUserIdReturnsCorrectUser
+  6/100 Test   #6: OrderBookTest.GetUserIdReturnsCorrectUser .................................   Passed    0.01 sec
+        Start   7: OrderBookTest.GetUserIdForNonexistentOrder
+  7/100 Test   #7: OrderBookTest.GetUserIdForNonexistentOrder ................................   Passed    0.01 sec
+        Start   8: OrderBookTest.ExistsReturnsFalseForNonexistent
+  8/100 Test   #8: OrderBookTest.ExistsReturnsFalseForNonexistent ............................   Passed    0.01 sec
+        Start   9: OrderBookTest.HandlesManyOrders
+  9/100 Test   #9: OrderBookTest.HandlesManyOrders ...........................................   Passed    0.01 sec
+        Start  10: TradeBookTest.AddTradeAssignsSequentialIds
+ 10/100 Test  #10: TradeBookTest.AddTradeAssignsSequentialIds ................................   Passed    0.01 sec
+        Start  11: TradeBookTest.GetTradeReturnsCorrectData
+ 11/100 Test  #11: TradeBookTest.GetTradeReturnsCorrectData ..................................   Passed    0.01 sec
+        Start  12: TradeBookTest.ExistsReturnsFalseForNonexistent
+ 12/100 Test  #12: TradeBookTest.ExistsReturnsFalseForNonexistent ............................   Passed    0.01 sec
+        Start  13: TradeBookTest.HandlesManyTrades
+ 13/100 Test  #13: TradeBookTest.HandlesManyTrades ...........................................   Passed    0.01 sec
+        Start  14: UserBookTest.RegisterUserAssignsSequentialIds
+ 14/100 Test  #14: UserBookTest.RegisterUserAssignsSequentialIds .............................   Passed    0.01 sec
+        Start  15: UserBookTest.AuthenticateUserWithCorrectPassword
+ 15/100 Test  #15: UserBookTest.AuthenticateUserWithCorrectPassword ..........................   Passed    0.01 sec
+        Start  16: UserBookTest.AuthenticateUserWithWrongPassword
+ 16/100 Test  #16: UserBookTest.AuthenticateUserWithWrongPassword ............................   Passed    0.01 sec
+        Start  17: UserBookTest.AuthenticateNonexistentUser
+ 17/100 Test  #17: UserBookTest.AuthenticateNonexistentUser ..................................   Passed    0.01 sec
+        Start  18: UserBookTest.RecordOrderAddsToUserOrders
+ 18/100 Test  #18: UserBookTest.RecordOrderAddsToUserOrders ..................................   Passed    0.01 sec
+        Start  19: UserBookTest.RecordTradeAddsToUserTrades
+ 19/100 Test  #19: UserBookTest.RecordTradeAddsToUserTrades ..................................   Passed    0.01 sec
+        Start  20: UserBookTest.GetUserNameReturnsCorrectName
+ 20/100 Test  #20: UserBookTest.GetUserNameReturnsCorrectName ................................   Passed    0.01 sec
+        Start  21: UserBookTest.GetUserNameForNonexistentReturnsEmpty
+ 21/100 Test  #21: UserBookTest.GetUserNameForNonexistentReturnsEmpty ........................   Passed    0.01 sec
+        Start  22: UtilsTest.NextFieldParsesCorrectly
+ 22/100 Test  #22: UtilsTest.NextFieldParsesCorrectly ........................................   Passed    0.01 sec
+        Start  23: UtilsTest.NextFieldHandlesEmptyFields
+ 23/100 Test  #23: UtilsTest.NextFieldHandlesEmptyFields .....................................   Passed    0.01 sec
+        Start  24: UtilsTest.NextFieldHandlesNoPipes
+ 24/100 Test  #24: UtilsTest.NextFieldHandlesNoPipes .........................................   Passed    0.01 sec
+        Start  25: UtilsTest.ParseUint64ValidNumbers
+ 25/100 Test  #25: UtilsTest.ParseUint64ValidNumbers .........................................   Passed    0.01 sec
+        Start  26: UtilsTest.ParseUint64InvalidNumbers
+ 26/100 Test  #26: UtilsTest.ParseUint64InvalidNumbers .......................................   Passed    0.01 sec
+        Start  27: UtilsTest.JoinVectorEmpty
+ 27/100 Test  #27: UtilsTest.JoinVectorEmpty .................................................   Passed    0.01 sec
+        Start  28: UtilsTest.JoinVectorSingleElement
+ 28/100 Test  #28: UtilsTest.JoinVectorSingleElement .........................................   Passed    0.01 sec
+        Start  29: UtilsTest.JoinVectorMultipleElements
+ 29/100 Test  #29: UtilsTest.JoinVectorMultipleElements ......................................   Passed    0.01 sec
+        Start  30: UtilsTest.OrderStatusToString
+ 30/100 Test  #30: UtilsTest.OrderStatusToString .............................................   Passed    0.01 sec
+        Start  31: UtilsTest.TrimNewline
+ 31/100 Test  #31: UtilsTest.TrimNewline .....................................................   Passed    0.01 sec
+        Start  32: MatchingEngineTest.RestingOrderWithNoMatchStaysNew
+ 32/100 Test  #32: MatchingEngineTest.RestingOrderWithNoMatchStaysNew ........................   Passed    0.01 sec
+        Start  33: MatchingEngineTest.ExactMatchFullyFillsBothOrders
+ 33/100 Test  #33: MatchingEngineTest.ExactMatchFullyFillsBothOrders .........................   Passed    0.01 sec
+        Start  34: MatchingEngineTest.PartialFillLeavesRemainderResting
+ 34/100 Test  #34: MatchingEngineTest.PartialFillLeavesRemainderResting ......................   Passed    0.01 sec
+        Start  35: MatchingEngineTest.BestPriceMatchesFirst
+ 35/100 Test  #35: MatchingEngineTest.BestPriceMatchesFirst ..................................   Passed    0.01 sec
+        Start  36: MatchingEngineTest.SamePriceEarlierOrderMatchesFirst
+ 36/100 Test  #36: MatchingEngineTest.SamePriceEarlierOrderMatchesFirst ......................   Passed    0.01 sec
+        Start  37: MatchingEngineTest.PartialFillPreservesTimePriority
+ 37/100 Test  #37: MatchingEngineTest.PartialFillPreservesTimePriority .......................   Passed    0.01 sec
+        Start  38: MatchingEngineTest.CancelOwnRestingOrderSucceeds
+ 38/100 Test  #38: MatchingEngineTest.CancelOwnRestingOrderSucceeds ..........................   Passed    0.01 sec
+        Start  39: MatchingEngineTest.CancelByNonOwnerIsUnauthorized
+ 39/100 Test  #39: MatchingEngineTest.CancelByNonOwnerIsUnauthorized .........................   Passed    0.01 sec
+        Start  40: MatchingEngineTest.CancelNonexistentOrderReturnsNotFound
+ 40/100 Test  #40: MatchingEngineTest.CancelNonexistentOrderReturnsNotFound ..................   Passed    0.01 sec
+        Start  41: MatchingEngineTest.CancelAlreadyFilledOrderFails
+ 41/100 Test  #41: MatchingEngineTest.CancelAlreadyFilledOrderFails ..........................   Passed    0.01 sec
+        Start  42: MatchingEngineTest.ZeroQuantityIsRejected
+ 42/100 Test  #42: MatchingEngineTest.ZeroQuantityIsRejected .................................   Passed    0.01 sec
+        Start  43: MatchingEngineTest.AuthenticateWithCorrectPasswordSucceeds
+ 43/100 Test  #43: MatchingEngineTest.AuthenticateWithCorrectPasswordSucceeds ................   Passed    0.01 sec
+        Start  44: MatchingEngineTest.AuthenticateWithWrongPasswordFails
+ 44/100 Test  #44: MatchingEngineTest.AuthenticateWithWrongPasswordFails .....................   Passed    0.01 sec
+        Start  45: MatchingEngineTest.AuthenticateNonexistentUserFails
+ 45/100 Test  #45: MatchingEngineTest.AuthenticateNonexistentUserFails .......................   Passed    0.01 sec
+        Start  46: MatchingEngineTest.MultiplePriceLevelsStackedFill
+ 46/100 Test  #46: MatchingEngineTest.MultiplePriceLevelsStackedFill .........................   Passed    0.01 sec
+        Start  47: MatchingEngineTest.CancelledOrderNeverMatchesAgain
+ 47/100 Test  #47: MatchingEngineTest.CancelledOrderNeverMatchesAgain ........................   Passed    0.01 sec
+        Start  48: MatchingEngineTest.TradeParticipantsBookkeepingUpdated
+ 48/100 Test  #48: MatchingEngineTest.TradeParticipantsBookkeepingUpdated ....................   Passed    0.01 sec
+        Start  49: MatchingEngineTest.NotFoundCancelHasDefinedStatus
+ 49/100 Test  #49: MatchingEngineTest.NotFoundCancelHasDefinedStatus .........................   Passed    0.01 sec
+        Start  50: MatchingEngineTest.LargeOrderSweepsMultipleLevels
+ 50/100 Test  #50: MatchingEngineTest.LargeOrderSweepsMultipleLevels .........................   Passed    0.01 sec
+        Start  51: MatchingEngineTest.BuyBelowAskDoesNotMatch
+ 51/100 Test  #51: MatchingEngineTest.BuyBelowAskDoesNotMatch ................................   Passed    0.01 sec
+        Start  52: MatchingEngineTest.SellAboveBidDoesNotMatch
+ 52/100 Test  #52: MatchingEngineTest.SellAboveBidDoesNotMatch ...............................   Passed    0.01 sec
+        Start  53: MatchingEngineTest.SelfTradeIsSkippedButLaterOrderStillMatches
+ 53/100 Test  #53: MatchingEngineTest.SelfTradeIsSkippedButLaterOrderStillMatches ............   Passed    0.01 sec
+        Start  54: MatchingEngineTest.SelfTradeWithNoOtherLiquidityRestsBothOrdersUnfilled
+ 54/100 Test  #54: MatchingEngineTest.SelfTradeWithNoOtherLiquidityRestsBothOrdersUnfilled ...   Passed    0.01 sec
+        Start  55: MatchingEngineTest.SelfTradeNeverProducesUnboundedSameUserQueue
+ 55/100 Test  #55: MatchingEngineTest.SelfTradeNeverProducesUnboundedSameUserQueue ...........   Passed    0.04 sec
+        Start  56: OrderProcessorTest.RejectsOrderForUnknownUser
+ 56/100 Test  #56: OrderProcessorTest.RejectsOrderForUnknownUser .............................   Passed    0.01 sec
+        Start  57: OrderProcessorTest.RejectsInvalidQuantity
+ 57/100 Test  #57: OrderProcessorTest.RejectsInvalidQuantity .................................   Passed    0.01 sec
+        Start  58: OrderProcessorTest.RejectsInvalidPrice
+ 58/100 Test  #58: OrderProcessorTest.RejectsInvalidPrice ....................................   Passed    0.01 sec
+        Start  59: OrderProcessorTest.NewOrderGetsOrderId
+ 59/100 Test  #59: OrderProcessorTest.NewOrderGetsOrderId ....................................   Passed    0.01 sec
+        Start  60: OrderProcessorTest.GetOrderReturnsFalseForNonexistent
+ 60/100 Test  #60: OrderProcessorTest.GetOrderReturnsFalseForNonexistent .....................   Passed    0.01 sec
+        Start  61: OrderProcessorTest.GetTradeReturnsFalseForNonexistent
+ 61/100 Test  #61: OrderProcessorTest.GetTradeReturnsFalseForNonexistent .....................   Passed    0.01 sec
+        Start  62: OrderProcessorTest.PartialFillUpdatesBothOrders
+ 62/100 Test  #62: OrderProcessorTest.PartialFillUpdatesBothOrders ...........................   Passed    0.01 sec
+        Start  63: OrderProcessorTest.MultipleMatchesCreateMultipleTrades
+ 63/100 Test  #63: OrderProcessorTest.MultipleMatchesCreateMultipleTrades ....................   Passed    0.01 sec
+        Start  64: OrderProcessorTest.CancelThenPlaceNewOrder
+ 64/100 Test  #64: OrderProcessorTest.CancelThenPlaceNewOrder ................................   Passed    0.01 sec
+        Start  65: OrderProcessorTest.DoubleCancelFails
+ 65/100 Test  #65: OrderProcessorTest.DoubleCancelFails ......................................   Passed    0.01 sec
+        Start  66: OrderProcessorTest.UserOrdersTrackedCorrectly
+ 66/100 Test  #66: OrderProcessorTest.UserOrdersTrackedCorrectly .............................   Passed    0.01 sec
+        Start  67: OrderProcessorTest.UserTradesTrackedCorrectly
+ 67/100 Test  #67: OrderProcessorTest.UserTradesTrackedCorrectly .............................   Passed    0.01 sec
+        Start  68: ServerProtocolTest.ProcessNewOrderValid
+ 68/100 Test  #68: ServerProtocolTest.ProcessNewOrderValid ...................................   Passed    0.01 sec
+        Start  69: ServerProtocolTest.ProcessNewOrderUnknownUser
+ 69/100 Test  #69: ServerProtocolTest.ProcessNewOrderUnknownUser .............................   Passed    0.01 sec
+        Start  70: ServerProtocolTest.ProcessNewOrderMissingFields
+ 70/100 Test  #70: ServerProtocolTest.ProcessNewOrderMissingFields ...........................   Passed    0.01 sec
+        Start  71: ServerProtocolTest.ProcessNewOrderInvalidSide
+ 71/100 Test  #71: ServerProtocolTest.ProcessNewOrderInvalidSide .............................   Passed    0.01 sec
+        Start  72: ServerProtocolTest.ProcessNewOrderInvalidPrice
+ 72/100 Test  #72: ServerProtocolTest.ProcessNewOrderInvalidPrice ............................   Passed    0.01 sec
+        Start  73: ServerProtocolTest.ProcessNewOrderInvalidQuantity
+ 73/100 Test  #73: ServerProtocolTest.ProcessNewOrderInvalidQuantity .........................   Passed    0.01 sec
+        Start  74: ServerProtocolTest.ProcessNewOrderInvalidClientOrderId
+ 74/100 Test  #74: ServerProtocolTest.ProcessNewOrderInvalidClientOrderId ....................   Passed    0.01 sec
+        Start  75: ServerProtocolTest.ProcessNewOrderNumericOverflow
+ 75/100 Test  #75: ServerProtocolTest.ProcessNewOrderNumericOverflow .........................   Passed    0.01 sec
+        Start  76: ServerProtocolTest.NewOrderThenGetOrder
+ 76/100 Test  #76: ServerProtocolTest.NewOrderThenGetOrder ...................................   Passed    0.01 sec
+        Start  77: ServerProtocolTest.ProcessWhitespaceIsRejected
+ 77/100 Test  #77: ServerProtocolTest.ProcessWhitespaceIsRejected ............................   Passed    0.01 sec
+        Start  78: ServerProtocolTest.ProcessCancelValid
+ 78/100 Test  #78: ServerProtocolTest.ProcessCancelValid .....................................   Passed    0.01 sec
+        Start  79: ServerProtocolTest.ProcessCancelInvalidOrderId
+ 79/100 Test  #79: ServerProtocolTest.ProcessCancelInvalidOrderId ............................   Passed    0.01 sec
+        Start  80: ServerProtocolTest.ProcessCancelNonexistentOrder
+ 80/100 Test  #80: ServerProtocolTest.ProcessCancelNonexistentOrder ..........................   Passed    0.01 sec
+        Start  81: ServerProtocolTest.ProcessGetMyTradesNoTrades
+ 81/100 Test  #81: ServerProtocolTest.ProcessGetMyTradesNoTrades .............................   Passed    0.01 sec
+        Start  82: ServerProtocolTest.ProcessGetMyOrdersNoOrders
+ 82/100 Test  #82: ServerProtocolTest.ProcessGetMyOrdersNoOrders .............................   Passed    0.01 sec
+        Start  83: ServerProtocolTest.ProcessGetTradeInvalidId
+ 83/100 Test  #83: ServerProtocolTest.ProcessGetTradeInvalidId ...............................   Passed    0.01 sec
+        Start  84: ServerProtocolTest.ProcessGetTradeNonexistent
+ 84/100 Test  #84: ServerProtocolTest.ProcessGetTradeNonexistent .............................   Passed    0.01 sec
+        Start  85: ServerProtocolTest.ProcessGetOrderInvalidId
+ 85/100 Test  #85: ServerProtocolTest.ProcessGetOrderInvalidId ...............................   Passed    0.01 sec
+        Start  86: ServerProtocolTest.ProcessGetOrderNonexistent
+ 86/100 Test  #86: ServerProtocolTest.ProcessGetOrderNonexistent .............................   Passed    0.01 sec
+        Start  87: ServerProtocolTest.ProcessUnknownCommand
+ 87/100 Test  #87: ServerProtocolTest.ProcessUnknownCommand ..................................   Passed    0.01 sec
+        Start  88: ServerProtocolTest.ProcessEmptyRequest
+ 88/100 Test  #88: ServerProtocolTest.ProcessEmptyRequest ....................................   Passed    0.01 sec
+        Start  89: ServerProtocolTest.ProcessRequestWithExtraFields
+ 89/100 Test  #89: ServerProtocolTest.ProcessRequestWithExtraFields ..........................   Passed    0.01 sec
+        Start  90: FullFlowTest.CompleteLifecycle
+ 90/100 Test  #90: FullFlowTest.CompleteLifecycle ............................................   Passed    0.01 sec
+        Start  91: FullFlowTest.MultipleUsersComplexTrading
+ 91/100 Test  #91: FullFlowTest.MultipleUsersComplexTrading ..................................   Passed    0.01 sec
+        Start  92: FullFlowTest.ErrorRecovery
+ 92/100 Test  #92: FullFlowTest.ErrorRecovery ................................................   Passed    0.01 sec
+        Start  93: ServerClientTest.PlaceOrder
+ 93/100 Test  #93: ServerClientTest.PlaceOrder ...............................................   Passed    0.31 sec
+        Start  94: ServerClientTest.InvalidCommand
+ 94/100 Test  #94: ServerClientTest.InvalidCommand ...........................................   Passed    0.31 sec
+        Start  95: ServerClientTest.MultipleRequests
+ 95/100 Test  #95: ServerClientTest.MultipleRequests .........................................   Passed    0.35 sec
+        Start  96: ServerClientTest.LargeResponseFullyDelivered
+ 96/100 Test  #96: ServerClientTest.LargeResponseFullyDelivered ..............................   Passed    0.69 sec
+        Start  97: DisconnectTest.ImmediateDisconnect
+ 97/100 Test  #97: DisconnectTest.ImmediateDisconnect ........................................   Passed    0.62 sec
+        Start  98: DisconnectTest.DisconnectAfterPartialRequest
+ 98/100 Test  #98: DisconnectTest.DisconnectAfterPartialRequest ..............................   Passed    0.61 sec
+        Start  99: DisconnectTest.DisconnectMidStream
+ 99/100 Test  #99: DisconnectTest.DisconnectMidStream ........................................   Passed    0.51 sec
+        Start 100: DisconnectTest.ManyRapidConnectionsAndDisconnections
+100/100 Test #100: DisconnectTest.ManyRapidConnectionsAndDisconnections ......................   Passed    0.81 sec
+
+100% tests passed, 0 tests failed out of 100
+
+Total Test time (real) =   5.14 sec
+
+Running benchmarks with ThreadSanitizer...
+
+Running: bench_engine_operations
+2026-09-19T15:27:08+05:30
+Running /home/jk/Code/Projects/cpp-matching-engine/build/tsan/benchmarks/bench_engine_operations
+Run on (8 X 1188.33 MHz CPU s)
+CPU Caches:
+  L1 Data 48 KiB (x4)
+  L1 Instruction 32 KiB (x4)
+  L2 Unified 1280 KiB (x4)
+  L3 Unified 8192 KiB (x1)
+Load Average: 0.14, 0.42, 0.49
+***WARNING*** Library was built as DEBUG. Timings may be affected.
+-------------------------------------------------------------------------------------------------------------------------------------------
+Benchmark                                                                                 Time             CPU   Iterations UserCounters...
+-------------------------------------------------------------------------------------------------------------------------------------------
+EngineOperationsFixture/BM_OrderBookInsert/iterations:10000/repeats:3_mean            0.404 us        0.401 us            3 items_per_second=2.50474M/s
+EngineOperationsFixture/BM_OrderBookInsert/iterations:10000/repeats:3_median          0.385 us        0.382 us            3 items_per_second=2.61611M/s
+EngineOperationsFixture/BM_OrderBookInsert/iterations:10000/repeats:3_stddev          0.034 us        0.034 us            3 items_per_second=205.098k/s
+EngineOperationsFixture/BM_OrderBookInsert/iterations:10000/repeats:3_cv               8.37 %          8.59 %             3 items_per_second=8.19%
+EngineOperationsFixture/BM_OrderBookLookup/iterations:100000/repeats:3_mean           0.045 us        0.045 us            3 items_per_second=22.0963M/s
+EngineOperationsFixture/BM_OrderBookLookup/iterations:100000/repeats:3_median         0.046 us        0.046 us            3 items_per_second=21.6356M/s
+EngineOperationsFixture/BM_OrderBookLookup/iterations:100000/repeats:3_stddev         0.002 us        0.002 us            3 items_per_second=1.1013M/s
+EngineOperationsFixture/BM_OrderBookLookup/iterations:100000/repeats:3_cv              4.83 %          4.86 %             3 items_per_second=4.98%
+EngineOperationsFixture/BM_MatchNoCross/iterations:10000/repeats:3_mean                1.13 us         1.13 us            3 items_per_second=891.034k/s
+EngineOperationsFixture/BM_MatchNoCross/iterations:10000/repeats:3_median              1.12 us         1.12 us            3 items_per_second=895.406k/s
+EngineOperationsFixture/BM_MatchNoCross/iterations:10000/repeats:3_stddev             0.079 us        0.078 us            3 items_per_second=60.9518k/s
+EngineOperationsFixture/BM_MatchNoCross/iterations:10000/repeats:3_cv                  6.99 %          6.91 %             3 items_per_second=6.84%
+EngineOperationsFixture/BM_MatchExactCross/iterations:10000/repeats:3_mean             2.82 us         2.84 us            3 items_per_second=353.125k/s
+EngineOperationsFixture/BM_MatchExactCross/iterations:10000/repeats:3_median           2.77 us         2.78 us            3 items_per_second=359.759k/s
+EngineOperationsFixture/BM_MatchExactCross/iterations:10000/repeats:3_stddev          0.121 us        0.122 us            3 items_per_second=14.882k/s
+EngineOperationsFixture/BM_MatchExactCross/iterations:10000/repeats:3_cv               4.27 %          4.31 %             3 items_per_second=4.21%
+EngineOperationsFixture/BM_CancelRestingOrder/iterations:10000/repeats:3_mean          1.01 us         1.01 us            3 items_per_second=990.694k/s
+EngineOperationsFixture/BM_CancelRestingOrder/iterations:10000/repeats:3_median        1.01 us         1.01 us            3 items_per_second=991.284k/s
+EngineOperationsFixture/BM_CancelRestingOrder/iterations:10000/repeats:3_stddev       0.016 us        0.016 us            3 items_per_second=16.1314k/s
+EngineOperationsFixture/BM_CancelRestingOrder/iterations:10000/repeats:3_cv            1.58 %          1.63 %             3 items_per_second=1.63%
+EngineOperationsFixture/BM_PriceTimePriority/iterations:5000/repeats:3_mean            14.3 us         14.3 us            3 items_per_second=70.0945k/s
+EngineOperationsFixture/BM_PriceTimePriority/iterations:5000/repeats:3_median          14.2 us         14.2 us            3 items_per_second=70.3094k/s
+EngineOperationsFixture/BM_PriceTimePriority/iterations:5000/repeats:3_stddev         0.320 us        0.312 us            3 items_per_second=1.52332k/s
+EngineOperationsFixture/BM_PriceTimePriority/iterations:5000/repeats:3_cv              2.24 %          2.18 %             3 items_per_second=2.17%
+EngineOperationsFixture/BM_UserAuthentication/iterations:100000/repeats:3_mean         81.8 ns         81.7 ns            3 items_per_second=12.2389M/s
+EngineOperationsFixture/BM_UserAuthentication/iterations:100000/repeats:3_median       81.4 ns         81.4 ns            3 items_per_second=12.29M/s
+EngineOperationsFixture/BM_UserAuthentication/iterations:100000/repeats:3_stddev       2.14 ns         2.16 ns            3 items_per_second=320.59k/s
+EngineOperationsFixture/BM_UserAuthentication/iterations:100000/repeats:3_cv           2.61 %          2.64 %             3 items_per_second=2.62%
+
+Running: bench_system_dependent
+2026-09-19T15:27:09+05:30
+Running /home/jk/Code/Projects/cpp-matching-engine/build/tsan/benchmarks/bench_system_dependent
+Run on (8 X 4121.3 MHz CPU s)
+CPU Caches:
+  L1 Data 48 KiB (x4)
+  L1 Instruction 32 KiB (x4)
+  L2 Unified 1280 KiB (x4)
+  L3 Unified 8192 KiB (x1)
+Load Average: 0.21, 0.43, 0.50
+***WARNING*** Library was built as DEBUG. Timings may be affected.
+-------------------------------------------------------------------------------------------------------------
+Benchmark                                                                   Time             CPU   Iterations
+-------------------------------------------------------------------------------------------------------------
+BM_LatencyMeasurement/iterations:1000/repeats:3/manual_time              1826 ns         1848 ns         1000
+BM_LatencyMeasurement/iterations:1000/repeats:3/manual_time               953 ns          991 ns         1000
+BM_LatencyMeasurement/iterations:1000/repeats:3/manual_time               889 ns          926 ns         1000
+BM_LatencyMeasurement/iterations:1000/repeats:3/manual_time_mean         1223 ns         1255 ns            3
+BM_LatencyMeasurement/iterations:1000/repeats:3/manual_time_median        953 ns          991 ns            3
+BM_LatencyMeasurement/iterations:1000/repeats:3/manual_time_stddev        523 ns          515 ns            3
+BM_LatencyMeasurement/iterations:1000/repeats:3/manual_time_cv          42.79 %         41.00 %             3
+BM_BatchedOrderProcessing/iterations:10/repeats:3                       0.112 ms        0.112 ms           10 items_per_second=895.871k/s
+BM_BatchedOrderProcessing/iterations:10/repeats:3                       0.115 ms        0.113 ms           10 items_per_second=886.679k/s
+BM_BatchedOrderProcessing/iterations:10/repeats:3                       0.149 ms        0.149 ms           10 items_per_second=672.795k/s
+BM_BatchedOrderProcessing/iterations:10/repeats:3_mean                  0.125 ms        0.124 ms            3 items_per_second=818.448k/s
+BM_BatchedOrderProcessing/iterations:10/repeats:3_median                0.115 ms        0.113 ms            3 items_per_second=886.679k/s
+BM_BatchedOrderProcessing/iterations:10/repeats:3_stddev                0.021 ms        0.021 ms            3 items_per_second=126.223k/s
+BM_BatchedOrderProcessing/iterations:10/repeats:3_cv                    16.45 %         16.92 %             3 items_per_second=15.42%
+
+Running: bench_throughput
+2026-09-19T15:27:09+05:30
+Running /home/jk/Code/Projects/cpp-matching-engine/build/tsan/benchmarks/bench_throughput
+Run on (8 X 4195.13 MHz CPU s)
+CPU Caches:
+  L1 Data 48 KiB (x4)
+  L1 Instruction 32 KiB (x4)
+  L2 Unified 1280 KiB (x4)
+  L3 Unified 8192 KiB (x1)
+Load Average: 0.21, 0.43, 0.50
+***WARNING*** Library was built as DEBUG. Timings may be affected.
+--------------------------------------------------------------------------------------------------------------------------------------------
+Benchmark                                                                                  Time             CPU   Iterations UserCounters...
+--------------------------------------------------------------------------------------------------------------------------------------------
+ThroughputFixture/BM_OrderThroughput/iterations:100000/repeats:3/real_time_mean         1.11 us         1.10 us            3 items_per_second=908.811k/s orders_per_second=908.811k/s
+ThroughputFixture/BM_OrderThroughput/iterations:100000/repeats:3/real_time_median       1.14 us         1.14 us            3 items_per_second=874.883k/s orders_per_second=874.883k/s
+ThroughputFixture/BM_OrderThroughput/iterations:100000/repeats:3/real_time_stddev      0.089 us        0.089 us            3 items_per_second=76.8395k/s orders_per_second=76.8395k/s
+ThroughputFixture/BM_OrderThroughput/iterations:100000/repeats:3/real_time_cv           8.09 %          8.07 %             3 items_per_second=8.45% orders_per_second=8.45%
+ThroughputFixture/BM_TradeThroughput/iterations:100000/repeats:3/real_time_mean         1.67 us         1.67 us            3 items_per_second=598.889k/s trades=50k trades_per_second=299.444k/s
+ThroughputFixture/BM_TradeThroughput/iterations:100000/repeats:3/real_time_median       1.67 us         1.67 us            3 items_per_second=598.352k/s trades=50k trades_per_second=299.176k/s
+ThroughputFixture/BM_TradeThroughput/iterations:100000/repeats:3/real_time_stddev      0.059 us        0.059 us            3 items_per_second=21.1168k/s trades=0 trades_per_second=10.5584k/s
+ThroughputFixture/BM_TradeThroughput/iterations:100000/repeats:3/real_time_cv           3.52 %          3.51 %             3 items_per_second=3.53% trades=0.00% trades_per_second=3.53%
+ThroughputFixture/BM_MixedWorkload/iterations:100000/repeats:3/real_time_mean           1.05 us         1.04 us            3 cancel_rate=192.07k/s items_per_second=960.35k/s successful_cancels=20k
+ThroughputFixture/BM_MixedWorkload/iterations:100000/repeats:3/real_time_median         1.00 us        0.998 us            3 cancel_rate=199.943k/s items_per_second=0.999715M/s successful_cancels=20k
+ThroughputFixture/BM_MixedWorkload/iterations:100000/repeats:3/real_time_stddev        0.092 us        0.092 us            3 cancel_rate=16.0263k/s items_per_second=80.1315k/s successful_cancels=0
+ThroughputFixture/BM_MixedWorkload/iterations:100000/repeats:3/real_time_cv             8.75 %          8.77 %             3 cancel_rate=8.34% items_per_second=8.34% successful_cancels=0.00%
+
+Running: order_processing_latency
+Orders         Avg (us)       Median (us)    p90 (us)       p95 (us)       p99 (us)       p99.9 (us)     p99.99 (us)    Max (us)       
+---------------------------------------------------------------------------------------------------------------------------------------
+100            4.137          2.004          3.976          15.605         119.066        119.066        119.066        119.066        
+1000           1.740          1.731          2.726          3.081          5.262          33.822         33.822         33.822         
+10000          1.607          1.711          1.992          2.714          4.627          48.610         272.125        272.125        
+100000         1.660          1.737          1.945          2.770          4.666          11.856         462.331        4117.167       
+1000000        1.655          1.765          1.969          2.834          4.732          10.770         35.136         34552.250      
+10000000       1.687          1.802          2.011          2.909          4.861          11.168         29.169         296289.453     
+
+All test and benchmark runs completed successfully!

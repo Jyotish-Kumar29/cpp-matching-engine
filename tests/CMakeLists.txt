@@ -44,15 +44,15 @@ target_link_libraries(test_server_client PRIVATE matching-engine-core gtest_main
 gtest_discover_tests(test_server_client)
 
 
-# ==============================================================================
-# Stress tests
-# ==============================================================================
+# # ==============================================================================
+# # Stress tests
+# # ==============================================================================
 
-add_executable(concurrency_stress stress/concurrency_stress.cpp)
-target_link_libraries(concurrency_stress PRIVATE matching-engine-core pthread)
+# add_executable(concurrency_stress stress/concurrency_stress.cpp)
+# target_link_libraries(concurrency_stress PRIVATE matching-engine-core pthread)
 
-add_executable(user_stress stress/user_stress.cpp)
-target_link_libraries(user_stress PRIVATE matching-engine-core pthread)
+# add_executable(user_stress stress/user_stress.cpp)
+# target_link_libraries(user_stress PRIVATE matching-engine-core pthread)
 
 
 # ==============================================================================
