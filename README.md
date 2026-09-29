@@ -1,6 +1,7 @@
 # cpp-matching-engine
 
 ![Tests](https://github.com/Jyotish-Kumar29/cpp-matching-engine/actions/workflows/tests.yml/badge.svg)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A single-instrument order-matching engine written in C++17, exposed over a custom TCP text protocol via a hand-rolled epoll event loop. Designed to explore order-book data structures, a mutex-free single-threaded engine, and network-server design from first principles, without external networking or matching libraries.
 
@@ -156,7 +157,7 @@ every job runs a Fedora container on top of the standard `ubuntu-latest`
 VM — the build toolchain, `dnf`, and everything the tests touch is Fedora's,
 not the host's):
 
-- the 100 unit/integration tests, in release, ASan+UBSan, and TSan builds
+- the 105 unit/integration tests, in release, ASan+UBSan, and TSan builds
   (three separate jobs, so a sanitizer failure is visible on its own)
 - the TCP chaos and malformed-protocol test scripts, against a live server
   started in CI
@@ -181,24 +182,63 @@ The test suite is deliberately extensive because correctness bugs in a
 matching engine, such as crossed trades, lost fills, or priority inversions,
 can be difficult to detect through inspection alone.
 
+### Security / authorization fixes (2026-09-29)
+
+Interview-prep review surfaced three authorization gaps, all now fixed and
+covered by regression tests:
+
+- **`GET_ORDER` / `GET_TRADE` had no ownership check.** Any authenticated
+  user could look up any order or trade by id (an IDOR). Fixed by comparing
+  the caller's `user_id` against the order's owner (`GET_ORDER`) or against
+  both the buyer and seller, resolved via `OrderBook::get_user_id`
+  (`GET_TRADE`). The first pass at the `GET_TRADE` fix compared
+  `trade.buy_order_id`/`sell_order_id` — which are *order* ids — directly
+  against `user_id`; that bug was caught by a dedicated regression test
+  (a genuinely unrelated third registered user probing the trade) before it
+  shipped.
+- **`CANCEL` leaked order existence.** It returned `UNAUTHORIZED` for
+  someone else's order and `NOT_FOUND` for a nonexistent one, letting a
+  client enumerate live order ids by attempting to cancel each. Both cases
+  now return the identical `REJECT|CANCEL|NOT_FOUND`.
+- **Failed `LOGIN` and oversized (`>64KB`) requests could drop their own
+  rejection message.** Both called `close_connection()` immediately after
+  queueing a response; if the socket send buffer was full (`EAGAIN`), the
+  close discarded the still-buffered rejection before the client read it. A
+  `pending_close` flag on `ClientState` now defers the close until the
+  write-flush machinery confirms the buffer has fully drained, and a
+  connection with `pending_close` set no longer processes further pipelined
+  input from the same read.
+
+See [`docs/PROTOCOLS.md`](docs/PROTOCOLS.md) for the resulting wire-format
+changes (`ORDER_NOT_FOUND` → `ORDER|NOT_FOUND`; `CANCEL`'s `UNAUTHORIZED`
+response removed) and [`docs/DESIGN.md`](docs/DESIGN.md) decisions 9-10 for
+the full writeup.
+
 Raw output of a complete local run (`./scripts/run/run_all.sh` — release,
 ASan+UBSan, and TSan, plus chaos/malformed-protocol/scalability) is committed at
-[`docs/tests_logs/all_tests_results_20260919_151306.log`](docs/tests_logs/all_tests_results_20260919_151306.log),
+[`docs/tests_logs/all_tests_results_20260929_014436.log`](docs/tests_logs/all_tests_results_20260929_014436.log),
 unedited, for anyone who wants the exact numbers rather than the summary
-below. The last run from before the mutexes were removed
-([`20260830_190625`](docs/tests_logs/all_tests_results_20260830_190625.log))
-is kept alongside it for comparison.
+below. Two earlier runs are kept alongside it for comparison: the last run
+before the authorization/deferred-close fixes above
+([`20260919_151306`](docs/tests_logs/all_tests_results_20260919_151306.log))
+and the last run from before the mutexes were removed
+([`20260830_190625`](docs/tests_logs/all_tests_results_20260830_190625.log)).
 
-- **100 unit/integration tests** (GoogleTest) covering the order book,
+- **105 unit/integration tests** (GoogleTest) covering the order book,
   trade book, user book, matching logic (price-time priority, partial
   fills, multi-level sweeps, cancel/authorize paths, self-trade handling), the protocol parser,
-  and full request/response flows over a real socket.
-- The same 100 tests are also run under **AddressSanitizer + UndefinedBehaviorSanitizer** (memory errors, undefined behavior) and **ThreadSanitizer** — all pass in both configurations. The engine is single-threaded, so TSan is kept as a regression guard for the test harness and for any future threading changes, not as proof of engine-level race freedom.
+  and full request/response flows over a real socket. Five tests were
+  added on 2026-09-29 for the authorization and deferred-close fixes above
+  (three unit-level ownership tests, two integration-level deferred-close
+  tests).
+- The same 105 tests are also run under **AddressSanitizer + UndefinedBehaviorSanitizer** (memory errors, undefined behavior) and **ThreadSanitizer** — all pass in both configurations. The engine is single-threaded, so TSan is kept as a regression guard for the test harness and for any future threading changes, not as proof of engine-level race freedom.
 - **Self-trade coverage**: matching tests now explicitly cover skipping a same-user resting order, preserving later liquidity, and avoiding an unbounded same-user queue.
 - **Chaos tests** against the real socket layer: byte-by-byte "drip feed"
   delivery, requests split across writes (including split across the
   server's 1024-byte read buffer), pipelined requests in one `send()`,
-  half-close behavior, and an oversized/unterminated request. 14/14 pass.
+  half-close behavior, an oversized/unterminated request, and (added
+  2026-09-29) a probabilistic regression check that no pipelined command
+  is ever processed on a connection already scheduled to close. 15/15 pass.
 - **Malformed-protocol fuzzing**: random bytes, random printable strings,
   null bytes, oversized fields (10,000-char username/price) — server
   survives all of it and remains responsive afterward. 7/7 pass.
@@ -208,8 +248,10 @@ is kept alongside it for comparison.
   ephemeral-port limits described above rather than by server capacity.
   All 64,500 clients completed registration and stayed connected in a
   ready state for the full 2-minute run, each sending periodic requests; 0
-  failed. Aggregate throughput was ~224k requests/s sent, ~173k
-  responses/s received (see Known limitations for what that gap means).
+  failed. Aggregate throughput was ~147k requests/s sent, ~95k
+  responses/s received in the 2026-09-29 run (see Known limitations for
+  what that gap means; the exact ratio varies run to run with machine
+  load — see `docs/DESIGN.md` methodology notes).
   
 ## Performance (measured, not estimated)
 
@@ -311,10 +353,17 @@ are in [`docs/DESIGN.md`](docs/DESIGN.md).
   related. Container growth/rehashing is the suspected cause; not yet
   confirmed.
 - **The scalability test doesn't require responses to drain.** It passes on
-  connection health (0 failed clients). At the end of the current run 28.1M
-  requests had been sent and 21.7M responses received (~23% outstanding),
-  consistent with a saturated single-threaded server; whether per-connection
-  output buffers stay bounded under that overload is not yet verified.
+  connection health (0 failed clients). In the 2026-09-29 run 18.07M
+  requests had been sent and 11.70M responses received (~35% outstanding)
+  at the point the run ended; the equivalent 2026-09-19 run showed ~23%
+  outstanding. Both are consistent with a saturated single-threaded server
+  under sustained 64,500-client load — the gap is not a leak, since request
+  processing capacity (~150k ops/s, matching the in-process throughput
+  benchmarks) is the bottleneck and responses queue in per-connection
+  buffers rather than being dropped — but the exact percentage varies
+  run to run with machine load, and whether those output buffers stay
+  bounded indefinitely under sustained overload (rather than just for a
+  2-minute run) is not yet verified.
 - **Username collisions are allowed by design.** Users are identified by
   server-assigned `user_id`, not username, so two users can register the
   same username. This was a deliberate simplification, not an oversight,

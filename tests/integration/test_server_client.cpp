@@ -225,3 +225,90 @@ TEST_F(ServerClientTest, LargeResponseFullyDelivered) {
     EXPECT_EQ(pipe_count, kNumOrders - 1)
         << "Order ID list looks truncated; response was " << response.size() << " bytes";
 }
+
+TEST_F(ServerClientTest, FailedLoginDeliversBothLinesBeforeClosing) {
+    int fresh_fd = connect_to_server();
+
+    ASSERT_GE(fresh_fd, 0);
+
+    const std::string login_command = "LOGIN|1|definitely-wrong-password\n";
+
+    ASSERT_EQ(send(fresh_fd, login_command.c_str(), login_command.size(), 0),
+              static_cast<ssize_t>(login_command.size()));
+
+    timeval tv{};
+    tv.tv_sec = 2;
+    tv.tv_usec = 0;
+
+    ASSERT_EQ(setsockopt(fresh_fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv)), 0);
+
+    std::string response;
+    char buffer[256];
+    ssize_t bytes;
+
+    while (std::count(response.begin(), response.end(), '\n') < 2) {
+        bytes = recv(fresh_fd, buffer, sizeof(buffer) - 1, 0);
+
+        ASSERT_GT(bytes, 0) << "connection closed before both rejection lines arrived; got: "
+                            << response;
+
+        response.append(buffer, static_cast<size_t>(bytes));
+    }
+
+    EXPECT_EQ(response, "AUTH_REJECT|INVALID_CREDENTIALS\nCLOSING_CONNECTION...\n");
+
+    // Server should close the connection shortly after both lines are sent.
+    char probe;
+
+    bytes = recv(fresh_fd, &probe, 1, 0);
+
+    EXPECT_EQ(bytes, 0) << "expected orderly close after the rejection was delivered";
+
+    close(fresh_fd);
+}
+
+TEST_F(ServerClientTest, OversizedRequestDeliversWarningBeforeClosing) {
+    int fresh_fd = connect_to_server();
+
+    ASSERT_GE(fresh_fd, 0);
+
+    // No newline, so it accumulates in read_buf until the MAX_REQUEST_SIZE
+    // guard fires mid-stream. No auth needed first — the size guard applies
+    // before the AUTH/READY state check.
+    const std::string garbage(70 * 1024, 'x');
+
+    ASSERT_EQ(send(fresh_fd, garbage.data(), garbage.size(), 0),
+              static_cast<ssize_t>(garbage.size()));
+
+    timeval tv{};
+    tv.tv_sec = 2;
+    tv.tv_usec = 0;
+
+    ASSERT_EQ(setsockopt(fresh_fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv)), 0);
+
+    std::string response;
+    char buffer[256];
+    ssize_t bytes;
+
+    while (response.empty() || response.back() != '\n') {
+        bytes = recv(fresh_fd, buffer, sizeof(buffer) - 1, 0);
+
+        ASSERT_GT(bytes, 0) << "connection closed before the warning arrived; got: " << response;
+
+        response.append(buffer, static_cast<size_t>(bytes));
+    }
+
+    EXPECT_EQ(response, "REQUEST IS TOO LONG\n");
+
+    char probe;
+    bytes = recv(fresh_fd, &probe, 1, 0);
+
+    if (bytes < 0) {
+        EXPECT_TRUE(errno == ECONNRESET || errno == ECONNABORTED)
+            << "unexpected recv() error: " << strerror(errno);
+    } else {
+        EXPECT_EQ(bytes, 0);
+    }
+
+    close(fresh_fd);
+}

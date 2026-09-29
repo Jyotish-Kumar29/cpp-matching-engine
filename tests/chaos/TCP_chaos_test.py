@@ -493,6 +493,44 @@ def test_server_after_oversized_request():
     finally:
         sock.close()
 
+def test_pending_close_blocks_pipelined_command_after_bad_login():
+    print(
+        "\n[10] Pending-close - pipelined command after a "
+        "failed login must not be processed"
+    )
+
+    leaked = False
+    last_response = b""
+
+    for _ in range(25):
+        sock = socket.create_connection((HOST, PORT), timeout=3.0)
+
+        payload = (
+            b"LOGIN|1|definitely-wrong-password\n"
+            b"NEW|BUY|100|10|1\n"
+        )
+
+        sock.sendall(payload)
+
+        try:
+            sock.settimeout(0.3)
+            data = sock.recv(4096)
+        except socket.timeout:
+            data = b""
+
+        last_response = data
+        sock.close()
+
+        if b"ACK|" in data:
+            leaked = True
+            break
+
+    check(
+        "no ACK ever leaked after a failed login on the same connection",
+        not leaked,
+        f"got: {last_response!r}",
+    )
+
 
 def main():
     print(f"Connecting to {HOST}:{PORT}")
@@ -506,6 +544,7 @@ def main():
     test_half_close_preserves_final_request()
     test_oversized_unterminated_request()
     test_server_after_oversized_request()
+    test_pending_close_blocks_pipelined_command_after_bad_login()
 
     print(f"\n{'=' * 50}")
     print(f"{PASSED} passed, {FAILED} failed")

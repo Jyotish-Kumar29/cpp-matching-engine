@@ -33,6 +33,12 @@ need it to log back in later. Registering always succeeds and always
 creates a brand-new user (no "username taken" check), so pick a name you
 won't mind duplicating.
 
+⚠️ Usernames may not contain `|`. A password may contain `|` — everything
+after the first `|` following your username is taken as the password
+verbatim, so `REGISTER|alice|my|weird|pass` registers user `alice` with
+password `my|weird|pass`. Usernames cannot contain `|` — anything you put
+before the second `|` becomes (part of) the username instead.
+
 ### Log in as an existing user
 ```
 > LOGIN|1|mypassword
@@ -45,9 +51,10 @@ If your `user_id` or password is wrong:
 ```
 > LOGIN|1|wrongpassword
 < AUTH_REJECT|INVALID_CREDENTIALS
+< CLOSING_CONNECTION...
 ```
-...and the server closes the connection. Reconnect and try again — there's
-no retry on the same socket.
+...and the server closes the connection once both lines have been sent.
+Reconnect and try again — there's no retry on the same socket.
 
 Once you're registered or logged in, your connection is authenticated for
 its entire lifetime. There's no logout and no switching users — open a new
@@ -93,10 +100,13 @@ Use the **server-assigned** order id from the ACK, not your own id:
 ```
 Possible failures instead of `CANCEL_ACK`:
 ```
-REJECT|CANCEL|NOT_FOUND               # no such order
+REJECT|CANCEL|NOT_FOUND               # no such order, OR it's not your order
 REJECT|CANCEL|ALREADY_TERMINAL        # already filled or already cancelled
-REJECT|CANCEL|UNAUTHORIZED - ...      # it's not your order
 ```
+⚠️ Cancelling someone else's order id now returns the **same**
+`REJECT|CANCEL|NOT_FOUND` as a genuinely nonexistent id — the server
+deliberately doesn't distinguish "not yours" from "doesn't exist," so you
+can't probe which order ids exist by cancelling them.
 
 ### List your own orders
 ```
@@ -125,12 +135,11 @@ If you have none:
 < ORDER_INFO|2|100|10|0|FILLED|2026-08-29 14:03:11
 ```
 Fields: `order_id|price|qty_original|qty_remaining|status|timestamp`.
-⚠️ There's currently no ownership check — you can look up any order id,
-not just your own.
 
-Not found:
+You can only look up **your own** orders. Someone else's order id — or one
+that doesn't exist at all — both come back as:
 ```
-< ORDER_NOT_FOUND
+< ORDER|NOT_FOUND
 ```
 
 ### Look up a specific trade
@@ -138,11 +147,10 @@ Not found:
 > GET_TRADE|5
 < TRADE_INFO|5|3|7|100|10|2026-08-29 14:03:11
 ```
-Fields: `trade_id|buy_order_id|sell_order_id|price|quantity|timestamp`. 
-Same no-ownership-check note
-as above.
+Fields: `trade_id|buy_order_id|sell_order_id|price|quantity|timestamp`.
 
-Not found:
+You can look this up if you were the **buyer or the seller** in the trade.
+Anyone else — or a trade id that doesn't exist — gets:
 ```
 < TRADE|NOT_FOUND
 ```
@@ -159,8 +167,8 @@ Not found:
 | `CANCEL\|<order_id>` | `CANCEL_ACK\|<order_id>` | Cancel one of your resting orders |
 | `GET_MY_ORDERS` | `ORDER_LIST\|<count>\|<id>\|<id>...` or `NO_ORDERS` | List your order ids |
 | `GET_MY_TRADES` | `TRADE_LIST\|<count>\|<id>\|<id>...` or `NO_TRADES_HAPPENED` | List your trade ids |
-| `GET_ORDER\|<order_id>` | `ORDER_INFO\|<id>\|<price>\|<qty_orig>\|<qty_rem>\|<status>\|<time>` or `ORDER_NOT_FOUND` | Look up any order |
-| `GET_TRADE\|<trade_id>` | `TRADE_INFO\|<id>\|<buy_order_id>\|<sell_order_id>\|<price>\|<qty>\|<time>` or `TRADE\|NOT_FOUND` | Look up any trade |
+| `GET_ORDER\|<order_id>` | `ORDER_INFO\|<id>\|<price>\|<qty_orig>\|<qty_rem>\|<status>\|<time>` or `ORDER\|NOT_FOUND` | Look up your own order |
+| `GET_TRADE\|<trade_id>` | `TRADE_INFO\|<id>\|<buy_order_id>\|<sell_order_id>\|<price>\|<qty>\|<time>` or `TRADE\|NOT_FOUND` | Look up a trade you were party to |
 
 **Rejections** all start with `REJECT|` followed by a reason:
 
@@ -172,16 +180,15 @@ Not found:
 | `REJECT\|INVALID_INPUT\|CLIENT_ORDER_ID_...` | bad `your_id` field |
 | `REJECT\|INVALID_INPUT\|ORDER_ID_...` | bad order id on `CANCEL`/`GET_ORDER` |
 | `REJECT\|INVALID_INPUT\|TRADE_ID_...` | bad trade id on `GET_TRADE` |
-| `REJECT\|CANCEL\|NOT_FOUND` | cancelling an order that doesn't exist |
+| `REJECT\|CANCEL\|NOT_FOUND` | order doesn't exist, or it isn't yours |
 | `REJECT\|CANCEL\|ALREADY_TERMINAL` | cancelling an order already filled/cancelled |
-| `REJECT\|CANCEL\|UNAUTHORIZED - ...` | cancelling someone else's order |
 
 Other things you might see:
 
 | Response | Meaning |
 |---|---|
 | `AUTH_REJECT\|UNKNOWN_COMMAND` | you sent a trading command before logging in |
-| `AUTH_REJECT\|INVALID_CREDENTIALS` | bad login (connection then closes) |
+| `AUTH_REJECT\|INVALID_CREDENTIALS` + `CLOSING_CONNECTION...` | bad login (connection then closes) |
 | `INVALID_COMMAND.` | unrecognized command or empty line |
 | `REQUEST IS TOO LONG` | you sent >64KB without a newline (connection then closes) |
 
@@ -226,6 +233,9 @@ suffix on `INVALID_INPUT` rejections tells you exactly what was wrong:
 - **Use the server's `order_id` (2nd field of the ACK), not your own id,**
   for `CANCEL`/`GET_ORDER` — they're different numbers and mixing them up
   is the most common integration mistake.
+- **`GET_ORDER`, `GET_TRADE`, and `CANCEL` only work on things you own or
+  were party to.** Anything else looks identical to "doesn't exist" —
+  don't rely on the response to distinguish the two.
 - You can send several requests in one write (pipelining) — you'll get
   back the same number of responses, in the same order you sent them.
 - Don't assume you'll get exactly one `recv()` per response, especially

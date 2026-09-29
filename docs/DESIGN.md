@@ -1,6 +1,8 @@
 # Design notes and decision log
 
-Last updated: 2026-09-19 (after removing the mutexes and re-running the full suite).
+Last updated: 2026-09-29 (authorization fixes and deferred-close fix, interview
+prep review; see decisions 9-10). Previously updated 2026-09-19 (after
+removing the mutexes and re-running the full suite).
 
 This document records the main design decisions in `cpp-matching-engine`, the
 problems found along the way, and the trade-offs accepted. The README says
@@ -21,6 +23,8 @@ it does and what is still open. Each entry has a status:
 | 6 | Order book data structures and self-trade handling | Accepted |
 | 7 | Identity by `user_id`; usernames are not unique | Accepted |
 | 8 | Plaintext passwords, no persistence, single instrument | Accepted limitations |
+| 9 | `GET_ORDER`/`GET_TRADE`/`CANCEL` authorization gaps (IDOR + existence oracle) | Fixed 2026-09-29 |
+| 10 | Rejection message could be dropped on close under `EAGAIN` | Fixed 2026-09-29 |
 
 Sections after the log cover benchmark methodology and its weaknesses (read this
 before quoting any number) and a before/after comparison for the mutex removal.
@@ -216,6 +220,101 @@ Accepted limitations, all called out in the README:
 - Everything is in RAM; a crash or restart loses all state.
 - One instrument, one process. No multi-symbol routing, no clustering.
 
+## 9. `GET_ORDER`/`GET_TRADE`/`CANCEL` authorization gaps (Fixed 2026-09-29)
+
+**Problem.** Found during interview-prep review, not by a user or a fuzzer.
+Three related gaps:
+
+- `GET_ORDER` and `GET_TRADE` had no ownership check at all — any
+  authenticated user could look up any order or trade by id (an IDOR:
+  insecure direct object reference). Order and trade ids are sequential
+  from 1, so both were trivially enumerable.
+- `CANCEL` checked ownership correctly but leaked the check's *result*:
+  `UNAUTHORIZED` (order exists, not yours) and `NOT_FOUND` (doesn't exist)
+  produced different wire responses, so a client could still learn which
+  order ids exist by attempting to cancel each one — an existence oracle,
+  even with cancellation itself correctly blocked.
+
+**Decision.** `GET_ORDER` compares `order.user_id` against the caller.
+`GET_TRADE` compares the caller against both the trade's buyer and seller,
+resolved via `OrderBook::get_user_id(order_id)` — **not** by comparing
+`trade.buy_order_id`/`sell_order_id` against `user_id` directly, which was
+the bug in the first draft of this fix (order ids and user ids are separate
+counters that both start at 1; comparing them directly is nonsense that
+happens to sometimes look right). `CANCEL`'s wire response for
+`UNAUTHORIZED` was changed to be byte-identical to `NOT_FOUND`
+(`REJECT|CANCEL|NOT_FOUND`), closing the oracle without changing the actual
+authorization logic in `OrderProcessor::handle_cancel`, which still
+correctly returns `UNAUTHORIZED` internally.
+
+**How the `GET_TRADE` bug was caught.** A regression test using a genuinely
+separate third registered user (not just "some other number") to probe a
+trade between two other users — the naive "reuse `test_user_id` and one
+other" test shape would not have caught it, since a coincidental id match
+is exactly the failure mode. This is recorded here because it's a good
+example of a test that looks like it covers a case but doesn't, versus one
+that actually would catch the bug it's meant to guard against.
+
+**Consequences.** Wire-format change: `GET_ORDER`'s not-found response
+changed from `ORDER_NOT_FOUND` to `ORDER|NOT_FOUND` (for consistency with
+`GET_TRADE`'s existing `TRADE|NOT_FOUND`, and to keep the "denied" and
+"doesn't exist" cases identical). `CANCEL`'s `UNAUTHORIZED` response no
+longer appears on the wire at all. See `docs/PROTOCOLS.md` for the updated
+reference. Three new unit tests (`test_server_protocol.cpp`) cover: a
+stranger's `GET_ORDER` response is byte-identical to a nonexistent id; both
+trade participants can read a shared trade and a genuine third party cannot;
+a stranger's `CANCEL` response is byte-identical to a nonexistent id.
+
+## 10. Rejection message could be dropped on close under `EAGAIN` (Fixed 2026-09-29)
+
+**Problem.** Failed `LOGIN` and oversized (`>64KB`, no newline) requests
+both called `close_connection(fd)` immediately after `queue_write`ing a
+rejection message. `queue_write` attempts a synchronous flush, but if the
+socket's send buffer was full at that moment (`EAGAIN`), the flush leaves
+bytes in `ClientState::write_buf` and returns without sending them — and
+the immediately-following `close_connection` discards `write_buf` and closes
+the fd regardless. In the common case (small message, buffer not full) the
+message still gets out, purely because it never hits `EAGAIN`; the bug only
+surfaces under load or against a client that is slow to read.
+
+**Decision.** Added `bool pending_close` to `ClientState`. Call sites that
+want to reject-and-disconnect set `pending_close = true` *before* calling
+`queue_write`, then return without calling `close_connection` themselves.
+`queue_write` and the `EPOLLOUT` handler in the epoll loop both check
+`pending_close` after a successful flush and close the connection there —
+so the close always happens exactly once, only after the buffer has
+actually drained, on whichever path (synchronous or deferred) got there
+first.
+
+**A related gap found while testing this fix.** A connection with
+`pending_close` set but not yet drained would still have further buffered
+lines parsed on the same or a later `EPOLLIN` event — for example, a bad
+`LOGIN` immediately followed by a pipelined `NEW` in the same `send()`
+could, in principle, still be acted on before the deferred close fires.
+Fixed with a guard immediately after resolving `ClientState` in the epoll
+loop: `if (cs.pending_close) { continue; }`, so a connection scheduled to
+close processes no further input at all. Covered by a probabilistic chaos
+test (`TCP_chaos_test.py`, test 10) that repeatedly pipelines a bad `LOGIN`
+plus a `NEW` in one write and asserts no `ACK` is ever observed; forcing the
+underlying `EAGAIN` race deterministically would require shrinking
+`SO_SNDBUF` in a debug build, judged not worth the complexity for this
+project's stage.
+
+**A close-path detail surfaced during testing, not a bug.** A test that
+sends a large oversized burst (70KB, well past the 65KB threshold) can
+observe the connection close as either a clean FIN (`recv() == 0`) or an
+RST (`ECONNRESET`), depending on how much of the burst the server had
+drained via `read()` before the threshold fired and `close_connection` ran.
+Linux sends RST rather than FIN when a socket is closed with unread bytes
+still sitting in its receive buffer. Both outcomes mean "connection is
+gone" from the client's side; the integration test accepts either.
+
+**Consequences.** No wire-format change — the same messages are sent, just
+reliably now. Two new integration tests
+(`ServerClientTest.FailedLoginDeliversBothLinesBeforeClosing`,
+`ServerClientTest.OversizedRequestDeliversWarningBeforeClosing`) assert the
+rejection is fully readable before the socket closes.
+
 ---
 
 ## Benchmark and test methodology: known weaknesses
@@ -322,3 +421,15 @@ before attributing that to the mutexes.
 | Responses received | 14.0M (111k/s) | 21.7M (173k/s) |
 | Outstanding at exit | ~32% | ~23% |
 | All clients ready at | ~91 s | ~81 s |
+
+**Update, 2026-09-29 run (after the fixes in decisions 9-10; not a mutex
+comparison, included here since it's the same benchmark).** The `GET_MY_*`
+finding from decision 4 reproduced independently: default workload averaged
+971 µs at the 100,001-1,000,000 order tier (8,654 req/s overall), workload
+with `GET_MY_*` disabled averaged 50 µs (158,895 req/s) — consistent with,
+though not identical to, the Sep 19 numbers (some run-to-run variance is
+expected per the caveats above; the qualitative conclusion is unchanged).
+Scalability: 18.07M requests sent (147k/s), 11.70M responses received
+(95k/s), ~35% outstanding at exit — see Known Limitations in the README for
+what that means. This run is committed at
+`docs/tests_logs/all_tests_results_20260929_014436.log`.

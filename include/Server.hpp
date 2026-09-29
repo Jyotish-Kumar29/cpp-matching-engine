@@ -18,6 +18,7 @@ struct ClientState {
     std::string write_buf;
     ConnState state = ConnState::AUTH;
     uint64_t user_id = 0;
+    bool pending_close = false;
 };
 
 class Server {

@@ -156,6 +156,13 @@ void Server::queue_write(int fd, ClientState& cs, const std::string& data) {
         return;
     }
 
+    if (cs.write_buf.empty()) {
+        if (cs.pending_close) {
+            close_connection(fd);
+        }
+        return;
+    }
+
     epoll_event ev{};
     ev.data.fd = fd;
 
@@ -204,9 +211,8 @@ void Server::handle_auth_line(ClientState& cs, int fd, const std::string& line) 
                   user_book.authenticate_user(user_id, std::string(password));
 
         if (!ok) {
-            queue_write(fd, cs, "AUTH_REJECT|INVALID_CREDENTIALS\n");
-
-            close_connection(fd);
+            cs.pending_close = true;
+            queue_write(fd, cs, "AUTH_REJECT|INVALID_CREDENTIALS\nCLOSING_CONNECTION...\n");
             return;
         }
 
@@ -321,6 +327,11 @@ void Server::start() {
                     }
 
                     if (it->second.write_buf.empty()) {
+                        if (it->second.pending_close) {
+                            close_connection(fd);
+                            continue;
+                        }
+
                         epoll_event ev{};
                         ev.events = EPOLLIN | EPOLLET | EPOLLHUP | EPOLLRDHUP;
                         ev.data.fd = fd;
@@ -338,6 +349,12 @@ void Server::start() {
                 }
 
                 ClientState& cs = it->second;
+
+                if (cs.pending_close) {
+                    // Already scheduled to close (e.g. failed login, oversized request).
+                    // Don't process any further buffered input from this connection.
+                    continue;
+                }
 
                 bool dead = false;
                 bool eof = false;
@@ -366,9 +383,8 @@ void Server::start() {
                     cs.read_buf.append(buffer, static_cast<size_t>(bytes_read));
 
                     if (cs.read_buf.size() > MAX_REQUEST_SIZE) {
+                        cs.pending_close = true;
                         queue_write(fd, cs, "REQUEST IS TOO LONG\n");
-
-                        close_connection(fd);
                         dead = true;
                         break;
                     }
@@ -383,6 +399,10 @@ void Server::start() {
                 size_t pos;
 
                 while ((pos = cs.read_buf.find('\n')) != std::string::npos) {
+                    if (cs.pending_close) {
+                        break;
+                    }
+
                     std::string line = cs.read_buf.substr(0, pos);
 
                     cs.read_buf.erase(0, pos + 1);
@@ -525,15 +545,13 @@ void Server::process_request(std::string_view request, std::string& response, ui
             response = "REJECT|CANCEL|NOT_FOUND\n";
 
         } else if (result.outcome == RequestOutcome::UNAUTHORIZED) {
-            response = "REJECT|CANCEL|UNAUTHORIZED - " + result.reject_reason + "\n";
+            response = "REJECT|CANCEL|NOT_FOUND\n";
 
         } else if (result.outcome == RequestOutcome::SUCCESS) {
             response = "CANCEL_ACK|" + std::to_string(order_id) + "\n";
 
         } else {
-            response =
-                "REJECT|UNKNOWN|"
-                "MALFORMED_REQUEST\n";
+            response = "REJECT|UNKNOWN|MALFORMED_REQUEST\n";
         }
 
     } else if (command == "GET_MY_TRADES") {
@@ -564,6 +582,14 @@ void Server::process_request(std::string_view request, std::string& response, ui
         Trade trade;
 
         if (order_processor.get_trade(trade_id, trade)) {
+            const uint64_t buyer = order_book.get_user_id(trade.buy_order_id);
+            const uint64_t seller = order_book.get_user_id(trade.sell_order_id);
+
+            if (user_id != buyer && user_id != seller) {
+                response = "TRADE|NOT_FOUND\n";
+                return;
+            }
+
             response = "TRADE_INFO|" + std::to_string(trade.trade_id) + "|" +
                        std::to_string(trade.buy_order_id) + "|" +
                        std::to_string(trade.sell_order_id) + "|" + std::to_string(trade.price) +
@@ -602,6 +628,11 @@ void Server::process_request(std::string_view request, std::string& response, ui
         Order order;
 
         if (order_processor.get_order(order_id, order)) {
+            if (order.user_id != user_id) {
+                response = "ORDER|NOT_FOUND\n";
+                return;
+            }
+
             response = "ORDER_INFO|" + std::to_string(order.order_id) + "|" +
                        std::to_string(order.price) + "|" + std::to_string(order.qty_original) +
                        "|" + std::to_string(order.qty_remaining) + "|" +
@@ -609,7 +640,7 @@ void Server::process_request(std::string_view request, std::string& response, ui
                        timestamp_to_string(order.timestamp) + "\n";
 
         } else {
-            response = "ORDER_NOT_FOUND\n";
+            response = "ORDER|NOT_FOUND\n";
         }
 
     } else {
